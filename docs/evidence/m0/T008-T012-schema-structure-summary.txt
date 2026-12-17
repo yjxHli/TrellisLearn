@@ -1,0 +1,104 @@
+﻿+--------------------------------+
+| TABLE_NAME                     |
++--------------------------------+
+| adaptation_proposal            |
+| ai_benchmark_record            |
+| ai_invocation                  |
+| ai_invocation_metric           |
+| ai_model_config                |
+| ai_model_price_version         |
+| ai_model_purpose_mapping       |
+| ai_quota_ledger                |
+| ai_quota_policy                |
+| ai_task                        |
+| ai_usage_record                |
+| analysis_task                  |
+| analysis_task_history          |
+| assessment_attempt             |
+| assessment_evidence            |
+| assessment_question            |
+| assessment_question_version    |
+| assessment_record              |
+| audit_event                    |
+| auth_event                     |
+| auth_session                   |
+| backup_manifest                |
+| backup_record                  |
+| branch_proposal                |
+| cleanup_task                   |
+| cluster_member                 |
+| cluster_record                 |
+| config_rule                    |
+| config_rule_version            |
+| content_access_list            |
+| content_unit                   |
+| content_unit_history           |
+| daily_task_group               |
+| dashboard_preference           |
+| data_export_job                |
+| data_import_item               |
+| data_import_job                |
+| deletion_tombstone             |
+| dependency_history             |
+| dependency_review              |
+| entry_tag_link                 |
+| evidence_review                |
+| evidence_review_history        |
+| evidence_validity_policy       |
+| initialization_progress        |
+| key_group                      |
+| key_version                    |
+| knowledge_branch               |
+| knowledge_dependency           |
+| knowledge_entry                |
+| knowledge_mastery              |
+| knowledge_point                |
+| knowledge_source_link          |
+| knowledge_tag                  |
+| knowledge_version              |
+| learning_goal                  |
+| learning_goal_history          |
+| learning_goal_link             |
+| learning_plan_version          |
+| learning_priority              |
+| learning_readiness             |
+| learning_report                |
+| learning_report_metric         |
+| learning_task                  |
+| learning_time_calibration      |
+| learning_time_estimate         |
+| learning_time_estimate_history |
+| learning_time_record           |
+| notification                   |
+| notification_deduplication     |
+| notification_user_state        |
+| original_file                  |
+| owner_account                  |
+| parsing_artifact               |
+| quality_issue                  |
+| quality_issue_history          |
+| quality_scan                   |
+| recovery_code                  |
+| restore_record                 |
+| system_config                  |
+| system_config_change           |
+| system_config_version          |
+| system_log                     |
+| task_status_history            |
+| upload_resource_policy         |
+| user_preference                |
+| wrong_answer_cause_link        |
+| wrong_answer_record            |
+| wrong_cause_history            |
+| wrong_cause_tag                |
++--------------------------------+
++--------------------+-------+
+| metric             | value |
++--------------------+-------+
+| business_tables    |    90 |
+| columns            |   887 |
+| indexes            |   303 |
+| foreign_keys       |   118 |
+| unique_constraints |    82 |
+| check_constraints  |    84 |
++--------------------+-------+

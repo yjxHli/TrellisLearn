@@ -1,0 +1,97 @@
+<Slide style={{
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: '#F5F5FA',
+    width: 1280,
+    height: 720
+}}>
+    {/* template-source: slides/04.slide */}
+    {/* 分组 */}
+    <Box id="00016a" style={{ position: 'absolute', left: 484, top: 43, width: 305, height: 88, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 文本框 */}
+      <Shape id="000167"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"lIns":128016,"tIns":64008,"rIns":128016,"bIns":64008,"spAutoFit":true},"p":[
+        {"pPr":{"algn":2},"egTextRun":[
+          {"r":{"t":"背景与意义","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","sz":3360,"latin":{"typeface":"汉仪雅酷黑 85W","panose":"020B0904020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 85W","panose":"020B0904020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]}
+      ]}} style={{ position: 'absolute', left: 0, top: 0, width: 305, height: 68, display: 'flex' }} />
+
+      {/* 文本框 */}
+      <Shape id="000168"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"lIns":128016,"tIns":64008,"rIns":128016,"bIns":64008,"spAutoFit":true},"p":[
+        {"pPr":{"algn":2},"egTextRun":[
+          {"r":{"t":"Background And Significance","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"en-US","altLang":"zh-CN","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","sz":1400}}
+      ]}} style={{ position: 'absolute', left: 0, top: 49, width: 305, height: 36, display: 'flex' }} />
+
+      {/* 连接线 */}
+      <Connector
+        id="000169"
+        type="line"
+        style={{ position: 'absolute', left: 91, top: 88, width: 123, height: 0, stroke: '#002D62', strokeWidth: 4 }}
+      />
+    </Box>
+
+    {/* 形状 */}
+    <Shape id="00016b"  preset="rect" background={{"color":"#002D62"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 0, top: 463, width: 1280, height: 257, background: '#002D62' }} />
+
+    {/* 文本框 */}
+    <Shape id="00016c"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"选题背景","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","sz":2400,"latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 116, top: 161, width: 160, height: 48, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="00016d"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"spAutoFit":true},"p":[
+      {"pPr":{"lnSpc":{"spcPct":{"val":150000}}},"egTextRun":[
+        {"r":{"t":"传统的医院预约管理方式大多依赖人工线上导诊和人工排班的方式，这种模式无法有效解决患者需求的多样性、医疗资源的高效分配等问题，导致排队时间过长、资源浪费以及患者满意度低下。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1600,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 116, top: 219, width: 647, height: 126, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="00016e"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"现状","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 142, top: 494, width: 187, height: 39, display: 'flex' }} />
+
+    {/* 图片 */}
+    <Picture id="00016f" src="assets/7E7B8432013FB9B3D772448405CA3F3E8127C9F1D5B5B04C3090821B2D0D5A39.jpeg" clipOffset={{"top":0,"right":0,"bottom":0.16371,"left":0}} style={{ position: "absolute", left: 828, top: 158, width: 423, height: 530 }} objectFit="fill" prstGeom={{"avLst":{},"prst":5}} />
+
+    {/* 连接线 */}
+    <Connector
+      id="000170"
+      type="line"
+      style={{ position: 'absolute', left: 129, top: 210, width: 80, height: 0, stroke: '#002D62', strokeWidth: 3 }}
+    />
+
+    {/* 文本框 */}
+    <Shape id="000171"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"spAutoFit":true},"p":[
+      {"pPr":{"lnSpc":{"spcPct":{"val":150000}}},"egTextRun":[
+        {"r":{"t":"目前结合大模型技术实现自动导诊和高效智能排班的案例较少，基于大模型的智能预约系统在医疗领域的应用仍处于起步探索阶段。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":1200,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 135, top: 532, width: 284, height: 126, display: 'flex' }} />
+
+    {/* 连接线 */}
+    <Connector
+      id="000172"
+      type="line"
+      style={{ position: 'absolute', left: 445, top: 477, width: 0, height: 228, stroke: '#FFFFFF', strokeWidth: 2, strokeDasharray: '8,4' }}
+    />
+
+    {/* 文本框 */}
+    <Shape id="000173"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"趋势","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 486, top: 494, width: 187, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000174"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"spAutoFit":true},"p":[
+      {"pPr":{"lnSpc":{"spcPct":{"val":150000}}},"egTextRun":[
+        {"r":{"t":"随着人工智能、大数据等技术的发展，这些技术为医疗行业提供了前所未有的机会，深度学习和大模型的引入能够有效提升数据处理和高效资源利用，从而实现更精准的预约和资源的分配。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":1200,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 479, top: 532, width: 284, height: 155, display: 'flex' }} />
+
+    {/* 图片 */}
+    <Picture id="000175" src="assets/15F2E776B55E83F3C9928E3C8135D7C3B97CF7EDAA56764D880FFB970D1E50EE.png" style={{ position: "absolute", left: 11, top: 17, width: 310, height: 57 }} objectFit="fill" prstGeom={{"avLst":{},"prst":5}} />
+</Slide>

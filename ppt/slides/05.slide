@@ -1,0 +1,152 @@
+<Slide style={{
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: '#F5F5FA',
+    width: 1280,
+    height: 720
+}}>
+    {/* template-source: slides/05.slide */}
+    {/* 分组 */}
+    <Box id="00017d" style={{ position: 'absolute', left: 500, top: 194, width: 280, height: 411, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 形状 */}
+      <Shape id="00017b"  preset="roundRect" adjustValues={[4.517]} background={{"gradient":{"stops":[[0.4,"#002D62"],[0.91,"rgba(0,45,98,0)"]],"type":"linear","angle":90}}} ln={{"egLineFillProperties":{"noFill":true},"egLineJoinProperties":{"round":true},"w":19050,"cap":1}} prstGeom={{"avLst":{"gd":[{"name":"adj","fmla":"val 4517"}]},"prst":26}} effectLst={{"outerShdw":{"egColorChoice":{"prstClr":{"egColorTransform":[{"alpha":{"val":40000}}],"val":8}},"blurRad":50800,"dist":38100,"dir":18900000,"algn":7}}} style={{ position: 'absolute', left: 0, top: 0, width: 280, height: 398, background: 'linear-gradient(180deg,#002D62 40%,rgba(0,45,98,0) 91%)', boxShadow: '3px -3px 5px rgba(0,0,0,.4)', borderRadius: 13 }} />
+
+      {/* 形状 */}
+      <Shape id="00017c"  preset="roundRect" adjustValues={[4.517]} ln={{"egLineFillProperties":{"gradFill":{"gsLst":{"gs":[{"egColorChoice":{"srgbClr":{"val":"FFFFFF","egColorTransform":[{"alpha":{"val":0}}]}},"pos":70000},{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}},"pos":37000}]},"egShadeProperties":{"lin":{"ang":5400000,"scaled":true}}}},"egLineJoinProperties":{"round":true},"w":19050,"cap":1}} prstGeom={{"avLst":{"gd":[{"name":"adj","fmla":"val 4517"}]},"prst":26}} effectLst={{"outerShdw":{"egColorChoice":{"prstClr":{"egColorTransform":[{"alpha":{"val":40000}}],"val":8}},"blurRad":50800,"dist":38100,"dir":18900000,"algn":7}}} style={{ position: 'absolute', left: 14, top: 13, width: 253, height: 398, border: '2px solid', borderImage: 'linear-gradient(180deg, rgba(255,255,255,0) 70%, #FFFFFF 37%) 1', boxShadow: '3px -3px 5px rgba(0,0,0,.4)', borderRadius: 11 }} />
+    </Box>
+
+    {/* 分组 */}
+    <Box id="000180" style={{ position: 'absolute', left: 843, top: 228, width: 280, height: 415, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 形状 */}
+      <Shape id="00017e"  preset="roundRect" adjustValues={[4.517]} background={{"gradient":{"stops":[[0.4,"#002D62"],[0.91,"rgba(0,45,98,0)"]],"type":"linear","angle":90}}} ln={{"egLineFillProperties":{"noFill":true},"egLineJoinProperties":{"round":true},"w":19050,"cap":1}} prstGeom={{"avLst":{"gd":[{"name":"adj","fmla":"val 4517"}]},"prst":26}} effectLst={{"outerShdw":{"egColorChoice":{"prstClr":{"egColorTransform":[{"alpha":{"val":40000}}],"val":8}},"blurRad":50800,"dist":38100,"dir":18900000,"algn":7}}} style={{ position: 'absolute', left: 0, top: 0, width: 280, height: 398, background: 'linear-gradient(180deg,#002D62 40%,rgba(0,45,98,0) 91%)', boxShadow: '3px -3px 5px rgba(0,0,0,.4)', borderRadius: 13 }} />
+
+      {/* 形状 */}
+      <Shape id="00017f"  preset="roundRect" adjustValues={[4.517]} ln={{"egLineFillProperties":{"gradFill":{"gsLst":{"gs":[{"egColorChoice":{"srgbClr":{"val":"FFFFFF","egColorTransform":[{"alpha":{"val":0}}]}},"pos":70000},{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}},"pos":37000}]},"egShadeProperties":{"lin":{"ang":5400000,"scaled":true}}}},"egLineJoinProperties":{"round":true},"w":19050,"cap":1}} prstGeom={{"avLst":{"gd":[{"name":"adj","fmla":"val 4517"}]},"prst":26}} effectLst={{"outerShdw":{"egColorChoice":{"prstClr":{"egColorTransform":[{"alpha":{"val":40000}}],"val":8}},"blurRad":50800,"dist":38100,"dir":18900000,"algn":7}}} style={{ position: 'absolute', left: 13, top: 17, width: 253, height: 398, border: '2px solid', borderImage: 'linear-gradient(180deg, rgba(255,255,255,0) 70%, #FFFFFF 37%) 1', boxShadow: '3px -3px 5px rgba(0,0,0,.4)', borderRadius: 11 }} />
+    </Box>
+
+    {/* 分组 */}
+    <Box id="000183" style={{ position: 'absolute', left: 157, top: 245, width: 280, height: 412, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 形状 */}
+      <Shape id="000181"  preset="roundRect" adjustValues={[4.517]} background={{"gradient":{"stops":[[0.4,"#002D62"],[0.91,"rgba(0,45,98,0)"]],"type":"linear","angle":90}}} ln={{"egLineFillProperties":{"noFill":true},"egLineJoinProperties":{"round":true},"w":19050,"cap":1}} prstGeom={{"avLst":{"gd":[{"name":"adj","fmla":"val 4517"}]},"prst":26}} effectLst={{"outerShdw":{"egColorChoice":{"prstClr":{"egColorTransform":[{"alpha":{"val":40000}}],"val":8}},"blurRad":50800,"dist":38100,"dir":18900000,"algn":7}}} style={{ position: 'absolute', left: 0, top: 0, width: 280, height: 398, background: 'linear-gradient(180deg,#002D62 40%,rgba(0,45,98,0) 91%)', boxShadow: '3px -3px 5px rgba(0,0,0,.4)', borderRadius: 13 }} />
+
+      {/* 形状 */}
+      <Shape id="000182"  preset="roundRect" adjustValues={[4.517]} ln={{"egLineFillProperties":{"gradFill":{"gsLst":{"gs":[{"egColorChoice":{"srgbClr":{"val":"FFFFFF","egColorTransform":[{"alpha":{"val":0}}]}},"pos":70000},{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}},"pos":37000}]},"egShadeProperties":{"lin":{"ang":5400000,"scaled":true}}}},"egLineJoinProperties":{"round":true},"w":19050,"cap":1}} prstGeom={{"avLst":{"gd":[{"name":"adj","fmla":"val 4517"}]},"prst":26}} effectLst={{"outerShdw":{"egColorChoice":{"prstClr":{"egColorTransform":[{"alpha":{"val":40000}}],"val":8}},"blurRad":50800,"dist":38100,"dir":18900000,"algn":7}}} style={{ position: 'absolute', left: 13, top: 14, width: 253, height: 398, border: '2px solid', borderImage: 'linear-gradient(180deg, rgba(255,255,255,0) 70%, #FFFFFF 37%) 1', boxShadow: '3px -3px 5px rgba(0,0,0,.4)', borderRadius: 11 }} />
+    </Box>
+
+    {/* 分组 */}
+    <Box id="000187" style={{ position: 'absolute', left: 484, top: 43, width: 305, height: 88, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 文本框 */}
+      <Shape id="000184"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"lIns":128016,"tIns":64008,"rIns":128016,"bIns":64008,"spAutoFit":true},"p":[
+        {"pPr":{"algn":2},"egTextRun":[
+          {"r":{"t":"背景与意义","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","sz":3360,"latin":{"typeface":"汉仪雅酷黑 85W","panose":"020B0904020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 85W","panose":"020B0904020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]}
+      ]}} style={{ position: 'absolute', left: 0, top: 0, width: 305, height: 68, display: 'flex' }} />
+
+      {/* 文本框 */}
+      <Shape id="000185"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"lIns":128016,"tIns":64008,"rIns":128016,"bIns":64008,"spAutoFit":true},"p":[
+        {"pPr":{"algn":2},"egTextRun":[
+          {"r":{"t":"Background And Significance","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"en-US","altLang":"zh-CN","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","sz":1400}}
+      ]}} style={{ position: 'absolute', left: 0, top: 49, width: 305, height: 36, display: 'flex' }} />
+
+      {/* 连接线 */}
+      <Connector
+        id="000186"
+        type="line"
+        style={{ position: 'absolute', left: 91, top: 88, width: 123, height: 0, stroke: '#002D62', strokeWidth: 4 }}
+      />
+    </Box>
+
+    {/* 文本框 */}
+    <Shape id="000188"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"资料分散","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 203, top: 286, width: 187, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000189"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"spAutoFit":true},"p":[
+      {"pPr":{"lnSpc":{"spcPct":{"val":150000}},"algn":2},"egTextRun":[
+        {"r":{"t":"资料来自多渠道、格式不一，重复整理成本高，难成体系。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":1200,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 203, top: 336, width: 187, height: 97, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="00018a"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"关联缺失","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 547, top: 245, width: 187, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="00018b"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"spAutoFit":true},"p":[
+      {"pPr":{"lnSpc":{"spcPct":{"val":150000}},"algn":2},"egTextRun":[
+        {"r":{"t":"知识点之间缺少前置与后置关系，学习者难以判断先学什么，顺序不当会影响后续理解效果。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":1200,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 526, top: 296, width: 227, height: 126, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="00018c"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"评估脱节","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 890, top: 286, width: 187, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="00018d"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"spAutoFit":true},"p":[
+      {"pPr":{"lnSpc":{"spcPct":{"val":150000}},"algn":2},"egTextRun":[
+        {"r":{"t":"完成学习不等于真正掌握，掌握度缺少可信度判断，固定计划也难随状态变化及时调整。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":1200,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 870, top: 335, width: 227, height: 126, display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="00018e"  background={{"color":"#002D62"}} ln={{"egLineFillProperties":{"noFill":true}}} effectLst={{"outerShdw":{"egColorChoice":{"prstClr":{"egColorTransform":[{"alpha":{"val":40000}}],"val":8}},"blurRad":50800,"dist":38100,"dir":16200000}}} style={{ position: 'absolute', left: 0, top: 478, width: 1280, height: 242, background: '#002D62', boxShadow: '0px -4px 5px rgba(0,0,0,.4)', clipPath: 'path("M0.500 0.000 C0.713 0.000, 0.898 0.313, 0.993 0.774, L1.000 0.812 L1.000 1.000 L0.000 1.000 L0.000 0.815 L0.007 0.774 C0.102 0.313, 0.287 0.000, 0.500 0.000, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="00018f"  ln={{"egLineFillProperties":{"gradFill":{"gsLst":{"gs":[{"egColorChoice":{"srgbClr":{"val":"FFFFFF","egColorTransform":[{"alpha":{"val":0}}]}},"pos":70000},{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}},"pos":37000}]},"egShadeProperties":{"lin":{"ang":5400000,"scaled":true}}}}}} style={{ position: 'absolute', left: 0, top: 500, width: 1280, height: 220, border: '1px solid', borderImage: 'linear-gradient(180deg, rgba(255,255,255,0) 70%, #FFFFFF 37%) 1', clipPath: 'path("M0.500 0.000 C0.713 0.000, 0.898 0.313, 0.993 0.774, L1.000 0.812 L1.000 1.000 L0.000 1.000 L0.000 0.815 L0.007 0.774 C0.102 0.313, 0.287 0.000, 0.500 0.000, Z")' }} />
+
+    {/* 文本框 */}
+    <Shape id="000190"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"研究意义","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2400,"latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 560, top: 540, width: 160, height: 48, display: 'flex' }} />
+
+    {/* 连接线 */}
+    <Connector
+      id="000191"
+      type="line"
+      style={{ position: 'absolute', left: 600, top: 589, width: 80, height: 0, stroke: '#FFFFFF', strokeWidth: 3 }}
+    />
+
+    {/* 文本框 */}
+    <Shape id="000192"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"spAutoFit":true},"p":[
+      {"pPr":{"lnSpc":{"spcPct":{"val":130000}},"spcBef":{"spcPts":{"val":200}},"spcAft":{"spcPts":{"val":200}},"algn":2},"egTextRun":[
+        {"r":{"t":"让学习计划依据掌握度与依赖关系生成，形成完整学习闭环。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 355, top: 617, width: 580, height: 39, display: 'flex' }} />
+
+    {/* 连接线 */}
+    <Connector
+      id="000193"
+      type="line"
+      style={{ position: 'absolute', left: 262, top: 324, width: 69, height: 0, stroke: '#FFFFFF', strokeWidth: 2 }}
+    />
+
+    {/* 连接线 */}
+    <Connector
+      id="000194"
+      type="line"
+      style={{ position: 'absolute', left: 606, top: 283, width: 69, height: 0, stroke: '#FFFFFF', strokeWidth: 2 }}
+    />
+
+    {/* 连接线 */}
+    <Connector
+      id="000195"
+      type="line"
+      style={{ position: 'absolute', left: 949, top: 324, width: 69, height: 0, stroke: '#FFFFFF', strokeWidth: 2 }}
+    />
+
+    {/* 图片 */}
+    <Picture id="000196" src="assets/15F2E776B55E83F3C9928E3C8135D7C3B97CF7EDAA56764D880FFB970D1E50EE.png" style={{ position: "absolute", left: 11, top: 17, width: 310, height: 57 }} objectFit="fill" prstGeom={{"avLst":{},"prst":5}} />
+</Slide>

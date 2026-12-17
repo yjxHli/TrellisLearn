@@ -1,0 +1,11 @@
+﻿
+[INFO] +- org.mybatis.spring.boot:mybatis-spring-boot-starter:jar:3.0.5:compile
+[INFO] +- org.flywaydb:flyway-core:jar:11.7.2:compile
+[INFO] +- com.mysql:mysql-connector-j:jar:9.7.0:runtime
+[INFO] +- org.testcontainers:mysql:jar:1.21.4:test
+[INFO] |  \- org.testcontainers:jdbc:jar:1.21.4:test
+[INFO] |     \- org.testcontainers:database-commons:jar:1.21.4:test
+[INFO] \- org.testcontainers:junit-jupiter:jar:1.21.4:test
+[INFO]    \- org.testcontainers:testcontainers:jar:1.21.4:test
+
+

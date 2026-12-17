@@ -1,0 +1,6 @@
+﻿CONSTRAINT_NAME	CHECK_CLAUSE
+chk_deletion_tombstone_backup_cleanup_status	(`backup_cleanup_status` in (_utf8mb4\\'pending\\',_utf8mb4\\'in_progress\\',_utf8mb4\\'completed\\',_utf8mb4\\'failed\\'))
+chk_knowledge_source_link_locator_type	(`locator_type` in (_utf8mb4\\'page\\',_utf8mb4\\'section\\',_utf8mb4\\'paragraph\\',_utf8mb4\\'unspecified\\'))
+chk_learning_report_metric_metric_code	(`metric_code` in (_utf8mb4\\'parse_success_rate\\',_utf8mb4\\'point_extraction_usability_rate\\',_utf8mb4\\'auto_classification_accuracy\\',_utf8mb4\\'knowledge_entry_time_saving_rate\\',_utf8mb4\\'effective_plan_completion_rate\\',_utf8mb4\\'mastery_effective_improvement_rate\\'))
+chk_audit_event_action_type	(`action_type` in (_utf8mb4\\'create\\',_utf8mb4\\'update\\',_utf8mb4\\'delete\\',_utf8mb4\\'archive\\',_utf8mb4\\'recycle\\',_utf8mb4\\'restore\\',_utf8mb4\\'purge\\',_utf8mb4\\'confirm\\',_utf8mb4\\'reject\\',_utf8mb4\\'revoke\\',_utf8mb4\\'replace\\',_utf8mb4\\'plan_activate\\',_utf8mb4\\'config_change\\',_utf8mb4\\'backup\\',_utf8mb4\\'key_rotate\\',_utf8mb4\\'key_destroy\\',_utf8mb4\\'manual_verification\\'))
+chk_audit_event_result_status	(`result_status` in (_utf8mb4\\'succeeded\\',_utf8mb4\\'failed\\'))

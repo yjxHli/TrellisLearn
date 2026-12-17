@@ -1,0 +1,9 @@
+﻿pnpm.exe : $ vue-tsc --noEmit
+所在位置 D:\npm-global\pnpm.ps1:14 字符: 3
++   & "$basedir/node_modules/pnpm/pnpm.exe"   $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ vue-tsc --noEmit:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+# 说明：以上 PowerShell NativeCommandError 仅因 pnpm 将脚本命令行输出到 stderr 被 PS5 包装；pnpm 进程实际退出码为 0（已验证 typecheck/lint/test/build 全部成功）。

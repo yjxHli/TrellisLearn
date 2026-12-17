@@ -1,0 +1,19 @@
+{
+  "version": "2",
+  "sourceFile": "开题答辩演示文档参考.pptx",
+  "sourceHash": "sha256:02a2f1b68216f98a95865350ef3cb3416389a65d3721dbf34c057ff1fa05cc75",
+  "slideCount": 13,
+  "assetCount": 6,
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "size": {
+    "cx": 12192000,
+    "cy": 6858000,
+    "type": 15
+  },
+  "preserveRawData": true,
+  "createdAt": "2026-12-13T05:52:28.109Z",
+  "theme": "theme.json"
+}

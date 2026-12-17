@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": 1,
+  "slideCount": 13,
+  "lockedTexts": [],
+  "families": [
+    {
+      "id": "F1",
+      "role": "section",
+      "layoutTag": "章节扉页",
+      "pages": [
+        3,
+        6,
+        9,
+        11
+      ],
+      "representative": 3
+    },
+    {
+      "id": "F2",
+      "role": "content",
+      "layoutTag": "2栏卡片",
+      "pages": [
+        4,
+        8
+      ],
+      "representative": 4
+    },
+    {
+      "id": "F3",
+      "role": "content",
+      "layoutTag": "3栏卡片",
+      "pages": [
+        5,
+        7
+      ],
+      "representative": 5
+    }
+  ],
+  "designTokens": {
+    "canvas": {
+      "width": 1280,
+      "height": 720
+    },
+    "colors": {
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "accent1": "#003C83",
+      "accent2": "#015CB7",
+      "accent3": "#2573C5",
+      "accent4": "#3785D8"
+    },
+    "fonts": {
+      "major": "思源黑体 CN Light",
+      "minor": "思源黑体 CN Light",
+      "used": [
+        "汉仪雅酷黑 65W",
+        "思源黑体 CN Light",
+        "汉仪雅酷黑 85W"
+      ],
+      "recommendedCustom": {
+        "title": "腾讯体 W7",
+        "body": "腾讯体 W3",
+        "latin": "腾讯体 W3",
+        "titleBold": true
+      }
+    },
+    "safeContentRect": {
+      "left": 70,
+      "top": 180,
+      "width": 1140,
+      "height": 425
+    }
+  },
+  "pages": [
+    {
+      "page": 1,
+      "source": "slides/01.slide",
+      "role": "cover",
+      "layoutTag": "封面",
+      "columns": 0,
+      "editableSlots": 7,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 1,
+      "slots": [
+        {
+          "order": 1,
+          "id": "0000e4",
+          "left": 34,
+          "top": 190,
+          "fontSize": 230,
+          "bold": true,
+          "maxChars": 3,
+          "preview": "REPLY"
+        },
+        {
+          "order": 2,
+          "id": "0000e5",
+          "left": 186,
+          "top": 303,
+          "fontSize": 48,
+          "bold": true,
+          "maxChars": 14,
+          "preview": "基于大模型的医院智能预约管理系统的设计与实现"
+        },
+        {
+          "order": 3,
+          "id": "0000e6",
+          "left": 294,
+          "top": 477,
+          "fontSize": 18,
+          "maxChars": 28,
+          "preview": "开 题 答 辩"
+        },
+        {
+          "order": 4,
+          "id": "0000e9",
+          "left": 275,
+          "top": 583,
+          "fontSize": 16,
+          "maxChars": 10,
+          "preview": "答辩人：xxx"
+        },
+        {
+          "order": 5,
+          "id": "0000ef",
+          "left": 530,
+          "top": 583,
+          "fontSize": 16,
+          "maxChars": 10,
+          "preview": "指导教师：xxx"
+        },
+        {
+          "order": 6,
+          "id": "0000ec",
+          "left": 785,
+          "top": 583,
+          "fontSize": 16,
+          "maxChars": 10,
+          "preview": "企业导师：xxx"
+        },
+        {
+          "order": 7,
+          "id": "0000e7",
+          "left": 391,
+          "top": 638,
+          "fontSize": 16,
+          "bold": true,
+          "maxChars": 22,
+          "preview": "计算机与软件学院 xxxx级 软件xxx班"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "source": "slides/02.slide",
+      "role": "toc",
+      "layoutTag": "3栏目录",
+      "columns": 3,
+      "editableSlots": 14,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 1,
+      "slots": [
+        {
+          "order": 1,
+          "id": "000104",
+          "column": 2,
+          "left": 372,
+          "top": 67,
+          "fontSize": 54,
+          "bold": true,
+          "maxChars": 6,
+          "preview": "CONTENTS"
+        },
+        {
+          "order": 2,
+          "id": "000105",
+          "column": 2,
+          "left": 473,
+          "top": 82,
+          "fontSize": 54,
+          "maxChars": 3,
+          "preview": "目录"
+        },
+        {
+          "order": 3,
+          "id": "00010a",
+          "column": 1,
+          "left": 180,
+          "top": 265,
+          "fontSize": 36,
+          "maxChars": 1,
+          "preview": "01"
+        },
+        {
+          "order": 4,
+          "id": "000113",
+          "column": 2,
+          "left": 457,
+          "top": 265,
+          "fontSize": 36,
+          "maxChars": 1,
+          "preview": "02"
+        },
+        {
+          "order": 5,
+          "id": "00010e",
+          "column": 2,
+          "left": 734,
+          "top": 265,
+          "fontSize": 36,
+          "maxChars": 1,
+          "preview": "03"
+        },
+        {
+          "order": 6,
+          "id": "000118",
+          "column": 3,
+          "left": 1011,
+          "top": 265,
+          "fontSize": 36,
+          "maxChars": 1,
+          "preview": "04"
+        },
+        {
+          "order": 7,
+          "id": "000107",
+          "column": 1,
+          "left": 117,
+          "top": 446,
+          "fontSize": 24,
+          "maxChars": 6,
+          "preview": "背景与意义"
+        },
+        {
+          "order": 8,
+          "id": "000110",
+          "column": 2,
+          "left": 394,
+          "top": 446,
+          "fontSize": 24,
+          "maxChars": 6,
+          "preview": "内容与方法"
+        },
+        {
+          "order": 9,
+          "id": "00010b",
+          "column": 2,
+          "left": 671,
+          "top": 446,
+          "fontSize": 24,
+          "maxChars": 6,
+          "preview": "研究重点难点"
+        },
+        {
+          "order": 10,
+          "id": "000115",
+          "column": 3,
+          "left": 948,
+          "top": 446,
+          "fontSize": 24,
+          "maxChars": 6,
+          "preview": "总结"
+        },
+        {
+          "order": 11,
+          "id": "000108",
+          "column": 1,
+          "left": 117,
+          "top": 481,
+          "fontSize": 10,
+          "maxChars": 14,
+          "preview": "Background And Significanc…"
+        },
+        {
+          "order": 12,
+          "id": "000111",
+          "column": 2,
+          "left": 394,
+          "top": 481,
+          "fontSize": 10,
+          "maxChars": 14,
+          "preview": "Content and Methods"
+        },
+        {
+          "order": 13,
+          "id": "00010c",
+          "column": 2,
+          "left": 671,
+          "top": 481,
+          "fontSize": 10,
+          "maxChars": 14,
+          "preview": "Priorities and Challenges"
+        },
+        {
+          "order": 14,
+          "id": "000116",
+          "column": 3,
+          "left": 948,
+          "top": 481,
+          "fontSize": 10,
+          "maxChars": 14,
+          "preview": "Summary"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "source": "slides/03.slide",
+      "role": "section",
+      "layoutTag": "章节扉页",
+      "columns": 0,
+      "editableSlots": 3,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 2,
+      "slots": [
+        {
+          "order": 1,
+          "id": "00015a",
+          "left": 687,
+          "top": 239,
+          "fontSize": 18,
+          "bold": true,
+          "maxChars": 4,
+          "preview": "Part 01"
+        },
+        {
+          "order": 2,
+          "id": "000156",
+          "left": 649,
+          "top": 291,
+          "fontSize": 33.6,
+          "maxChars": 10,
+          "preview": "背景与意义"
+        },
+        {
+          "order": 3,
+          "id": "000157",
+          "left": 649,
+          "top": 343,
+          "fontSize": 14,
+          "maxChars": 25,
+          "preview": "Background And Significanc…"
+        }
+      ],
+      "familyId": "F1"
+    },
+    {
+      "page": 4,
+      "source": "slides/04.slide",
+      "role": "content",
+      "layoutTag": "2栏卡片",
+      "columns": 2,
+      "editableSlots": 8,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 2,
+      "slots": [
+        {
+          "order": 1,
+          "id": "000167",
+          "column": 2,
+          "left": 484,
+          "top": 43,
+          "fontSize": 33.6,
+          "maxChars": 6,
+          "preview": "背景与意义"
+        },
+        {
+          "order": 2,
+          "id": "000168",
+          "column": 2,
+          "left": 484,
+          "top": 92,
+          "fontSize": 14,
+          "maxChars": 14,
+          "preview": "Background And Significanc…"
+        },
+        {
+          "order": 3,
+          "id": "00016c",
+          "column": 1,
+          "left": 116,
+          "top": 161,
+          "fontSize": 24,
+          "maxChars": 4,
+          "preview": "选题背景"
+        },
+        {
+          "order": 4,
+          "id": "00016d",
+          "left": 116,
+          "top": 219,
+          "fontSize": 16,
+          "maxChars": 76,
+          "preview": "传统的医院预约管理方式大多依赖人工线上导诊和人工排班…"
+        },
+        {
+          "order": 5,
+          "id": "00016e",
+          "column": 1,
+          "left": 142,
+          "top": 494,
+          "fontSize": 18,
+          "maxChars": 7,
+          "preview": "现状"
+        },
+        {
+          "order": 6,
+          "id": "000173",
+          "column": 2,
+          "left": 486,
+          "top": 494,
+          "fontSize": 18,
+          "maxChars": 7,
+          "preview": "趋势"
+        },
+        {
+          "order": 7,
+          "id": "000171",
+          "left": 135,
+          "top": 532,
+          "fontSize": 12,
+          "maxChars": 59,
+          "preview": "目前结合大模型技术实现自动导诊和高效智能排班的案例较…"
+        },
+        {
+          "order": 8,
+          "id": "000174",
+          "column": 2,
+          "left": 479,
+          "top": 532,
+          "fontSize": 12,
+          "maxChars": 89,
+          "preview": "随着人工智能、大数据等技术的发展，这些技术为医疗行业…"
+        }
+      ],
+      "familyId": "F2"
+    },
+    {
+      "page": 5,
+      "source": "slides/05.slide",
+      "role": "content",
+      "layoutTag": "3栏卡片",
+      "columns": 3,
+      "editableSlots": 10,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 1,
+      "slots": [
+        {
+          "order": 1,
+          "id": "000184",
+          "column": 2,
+          "left": 484,
+          "top": 43,
+          "fontSize": 33.6,
+          "maxChars": 6,
+          "preview": "背景与意义"
+        },
+        {
+          "order": 2,
+          "id": "000185",
+          "column": 2,
+          "left": 484,
+          "top": 92,
+          "fontSize": 14,
+          "maxChars": 14,
+          "preview": "Background And Significanc…"
+        },
+        {
+          "order": 3,
+          "id": "00018a",
+          "column": 2,
+          "left": 547,
+          "top": 245,
+          "fontSize": 18,
+          "maxChars": 7,
+          "preview": "体验感差"
+        },
+        {
+          "order": 4,
+          "id": "000188",
+          "column": 1,
+          "left": 203,
+          "top": 286,
+          "fontSize": 18,
+          "maxChars": 7,
+          "preview": "效率低"
+        },
+        {
+          "order": 5,
+          "id": "00018b",
+          "column": 2,
+          "left": 526,
+          "top": 296,
+          "fontSize": 12,
+          "maxChars": 45,
+          "preview": "通过大模型分析患者的自然语言描述与历史记录，实现智能…"
+        },
+        {
+          "order": 6,
+          "id": "00018c",
+          "column": 3,
+          "left": 890,
+          "top": 286,
+          "fontSize": 18,
+          "maxChars": 7,
+          "preview": "智能化低"
+        },
+        {
+          "order": 7,
+          "id": "000189",
+          "column": 1,
+          "left": 203,
+          "top": 336,
+          "fontSize": 12,
+          "maxChars": 29,
+          "preview": "传统人工排班难以应对复杂的医疗需求，引入大模型可显著…"
+        },
+        {
+          "order": 8,
+          "id": "00018d",
+          "column": 3,
+          "left": 870,
+          "top": 335,
+          "fontSize": 12,
+          "maxChars": 45,
+          "preview": "本系统将智能化技术深入应用于医疗管理，通过智能分析与…"
+        },
+        {
+          "order": 9,
+          "id": "000190",
+          "column": 2,
+          "left": 560,
+          "top": 540,
+          "fontSize": 24,
+          "maxChars": 4,
+          "preview": "研究意义"
+        },
+        {
+          "order": 10,
+          "id": "000192",
+          "column": 2,
+          "left": 355,
+          "top": 617,
+          "fontSize": 14,
+          "maxChars": 30,
+          "preview": "实现更加高效化、精确化和智能化的预约管理方案"
+        }
+      ],
+      "familyId": "F3"
+    },
+    {
+      "page": 6,
+      "source": "slides/06.slide",
+      "role": "section",
+      "layoutTag": "章节扉页",
+      "columns": 0,
+      "editableSlots": 3,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 2,
+      "slots": [
+        {
+          "order": 1,
+          "id": "00019d",
+          "left": 687,
+          "top": 239,
+          "fontSize": 18,
+          "bold": true,
+          "maxChars": 4,
+          "preview": "Part 02"
+        },
+        {
+          "order": 2,
+          "id": "000199",
+          "left": 649,
+          "top": 291,
+          "fontSize": 33.6,
+          "maxChars": 10,
+          "preview": "内容与方法"
+        },
+        {
+          "order": 3,
+          "id": "00019a",
+          "left": 649,
+          "top": 343,
+          "fontSize": 14,
+          "maxChars": 25,
+          "preview": "Content and Methods"
+        }
+      ],
+      "familyId": "F1"
+    },
+    {
+      "page": 7,
+      "source": "slides/07.slide",
+      "role": "content",
+      "layoutTag": "3栏卡片",
+      "columns": 3,
+      "editableSlots": 11,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 1,
+      "slots": [
+        {
+          "order": 1,
+          "id": "0001c0",
+          "column": 2,
+          "left": 487,
+          "top": 34,
+          "fontSize": 33.6,
+          "maxChars": 6,
+          "preview": "内容与方法"
+        },
+        {
+          "order": 2,
+          "id": "0001c1",
+          "column": 2,
+          "left": 487,
+          "top": 83,
+          "fontSize": 14,
+          "maxChars": 14,
+          "preview": "Content and Methods /"
+        },
+        {
+          "order": 3,
+          "id": "0001b7",
+          "column": 1,
+          "left": 62,
+          "top": 146,
+          "fontSize": 18,
+          "maxChars": 6,
+          "preview": "主要功能模块"
+        },
+        {
+          "order": 4,
+          "id": "0001ad",
+          "column": 3,
+          "left": 872,
+          "top": 146,
+          "fontSize": 18,
+          "maxChars": 4,
+          "preview": "业务流程 /"
+        },
+        {
+          "order": 5,
+          "id": "0001b6",
+          "column": 1,
+          "left": 62,
+          "top": 194,
+          "fontSize": 14,
+          "maxChars": 89,
+          "preview": "患者模块：个人中心、AI问诊、在线挂号、就诊记录等 …"
+        },
+        {
+          "order": 6,
+          "id": "0001ac",
+          "column": 3,
+          "left": 872,
+          "top": 185,
+          "fontSize": 14,
+          "maxChars": 98,
+          "preview": "患者进行问诊，AI分析后给出具体结果与推荐的建议，包…"
+        },
+        {
+          "order": 7,
+          "id": "0001ab",
+          "column": 2,
+          "left": 531,
+          "top": 298,
+          "fontSize": 60,
+          "maxChars": 2,
+          "preview": "研究内容"
+        },
+        {
+          "order": 8,
+          "id": "0001bc",
+          "column": 1,
+          "left": 79,
+          "top": 453,
+          "fontSize": 18,
+          "maxChars": 7,
+          "preview": "系统角色与权限"
+        },
+        {
+          "order": 9,
+          "id": "0001b2",
+          "column": 3,
+          "left": 872,
+          "top": 453,
+          "fontSize": 18,
+          "maxChars": 5,
+          "preview": "大模型功能"
+        },
+        {
+          "order": 10,
+          "id": "0001bb",
+          "column": 1,
+          "left": 79,
+          "top": 492,
+          "fontSize": 14,
+          "maxChars": 70,
+          "preview": "系统围绕患者、医生和管理员三大核心角色构建差异化功能…"
+        },
+        {
+          "order": 11,
+          "id": "0001b1",
+          "column": 3,
+          "left": 872,
+          "top": 492,
+          "fontSize": 14,
+          "maxChars": 56,
+          "preview": "重点研究大模型在自然语言理解、智能问诊和智能排班支持…"
+        }
+      ],
+      "familyId": "F3"
+    },
+    {
+      "page": 8,
+      "source": "slides/08.slide",
+      "role": "content",
+      "layoutTag": "2栏卡片",
+      "columns": 2,
+      "editableSlots": 10,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 1,
+      "slots": [
+        {
+          "order": 1,
+          "id": "0001c5",
+          "column": 2,
+          "left": 715,
+          "top": 34,
+          "fontSize": 33.6,
+          "maxChars": 6,
+          "preview": "内容与方法"
+        },
+        {
+          "order": 2,
+          "id": "0001c6",
+          "column": 2,
+          "left": 715,
+          "top": 83,
+          "fontSize": 14,
+          "maxChars": 14,
+          "preview": "Content and Methods"
+        },
+        {
+          "order": 3,
+          "id": "0001cb",
+          "column": 1,
+          "left": 85,
+          "top": 171,
+          "fontSize": 24,
+          "maxChars": 6,
+          "preview": "研究技术"
+        },
+        {
+          "order": 4,
+          "id": "0001d0",
+          "column": 2,
+          "left": 652,
+          "top": 165,
+          "fontSize": 18,
+          "maxChars": 4,
+          "preview": "智能问诊"
+        },
+        {
+          "order": 5,
+          "id": "0001ca",
+          "column": 1,
+          "left": 85,
+          "top": 235,
+          "fontSize": 14,
+          "maxChars": 176,
+          "preview": "技术方案采用“前后端分离+业务规则引擎+大模型能力服…"
+        },
+        {
+          "order": 6,
+          "id": "0001cf",
+          "column": 2,
+          "left": 652,
+          "top": 204,
+          "fontSize": 12,
+          "maxChars": 54,
+          "preview": "核心AI功能依托DeepSeek大模型，能够实现智能…"
+        },
+        {
+          "order": 7,
+          "id": "0001d7",
+          "column": 2,
+          "left": 652,
+          "top": 291,
+          "fontSize": 18,
+          "maxChars": 4,
+          "preview": "开发技术"
+        },
+        {
+          "order": 8,
+          "id": "0001d6",
+          "column": 2,
+          "left": 652,
+          "top": 330,
+          "fontSize": 12,
+          "maxChars": 81,
+          "preview": "系统开发采用前后端分离架构的Vue3 + Sprin…"
+        },
+        {
+          "order": 9,
+          "id": "0001de",
+          "column": 2,
+          "left": 652,
+          "top": 446,
+          "fontSize": 18,
+          "maxChars": 4,
+          "preview": "可视化"
+        },
+        {
+          "order": 10,
+          "id": "0001dd",
+          "column": 2,
+          "left": 652,
+          "top": 485,
+          "fontSize": 12,
+          "maxChars": 81,
+          "preview": "智能排班与数据分析模块通过集成机器学习算法与ECha…"
+        }
+      ],
+      "familyId": "F2"
+    },
+    {
+      "page": 9,
+      "source": "slides/09.slide",
+      "role": "section",
+      "layoutTag": "章节扉页",
+      "columns": 0,
+      "editableSlots": 3,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 2,
+      "slots": [
+        {
+          "order": 1,
+          "id": "0001f9",
+          "left": 687,
+          "top": 239,
+          "fontSize": 18,
+          "bold": true,
+          "maxChars": 4,
+          "preview": "Part 03"
+        },
+        {
+          "order": 2,
+          "id": "0001f5",
+          "left": 649,
+          "top": 291,
+          "fontSize": 33.6,
+          "maxChars": 10,
+          "preview": "研究重点难点"
+        },
+        {
+          "order": 3,
+          "id": "0001f6",
+          "left": 649,
+          "top": 343,
+          "fontSize": 14,
+          "maxChars": 25,
+          "preview": "Priorities and Challenges …"
+        }
+      ],
+      "familyId": "F1"
+    },
+    {
+      "page": 10,
+      "source": "slides/10.slide",
+      "role": "content",
+      "layoutTag": "图文混排",
+      "columns": 0,
+      "editableSlots": 6,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 2,
+      "slots": [
+        {
+          "order": 1,
+          "id": "000207",
+          "left": 487,
+          "top": 34,
+          "fontSize": 33.6,
+          "maxChars": 10,
+          "preview": "研究重点难点（创新点）"
+        },
+        {
+          "order": 2,
+          "id": "000208",
+          "left": 487,
+          "top": 83,
+          "fontSize": 14,
+          "maxChars": 22,
+          "preview": "Priorities and Challenges（…"
+        },
+        {
+          "order": 3,
+          "id": "000213",
+          "left": 632,
+          "top": 210,
+          "fontSize": 18,
+          "maxChars": 4,
+          "preview": "智能导诊"
+        },
+        {
+          "order": 4,
+          "id": "000212",
+          "left": 629,
+          "top": 247,
+          "fontSize": 14,
+          "maxChars": 73,
+          "preview": "系统以DeepSeek大模型为核心，通过症状语义理解…"
+        },
+        {
+          "order": 5,
+          "id": "00021f",
+          "left": 632,
+          "top": 419,
+          "fontSize": 18,
+          "maxChars": 4,
+          "preview": "智能排班"
+        },
+        {
+          "order": 6,
+          "id": "00021e",
+          "left": 629,
+          "top": 455,
+          "fontSize": 14,
+          "maxChars": 102,
+          "preview": "系统通过DeepSeek大模型分析数据库及日志信息，…"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "source": "slides/11.slide",
+      "role": "section",
+      "layoutTag": "章节扉页",
+      "columns": 0,
+      "editableSlots": 3,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 2,
+      "slots": [
+        {
+          "order": 1,
+          "id": "000238",
+          "left": 687,
+          "top": 239,
+          "fontSize": 18,
+          "bold": true,
+          "maxChars": 4,
+          "preview": "Part 04"
+        },
+        {
+          "order": 2,
+          "id": "000234",
+          "left": 649,
+          "top": 291,
+          "fontSize": 33.6,
+          "maxChars": 10,
+          "preview": "总结"
+        },
+        {
+          "order": 3,
+          "id": "000235",
+          "left": 649,
+          "top": 343,
+          "fontSize": 14,
+          "maxChars": 25,
+          "preview": "Summary"
+        }
+      ],
+      "familyId": "F1"
+    },
+    {
+      "page": 12,
+      "source": "slides/12.slide",
+      "role": "content",
+      "layoutTag": "4槽正文",
+      "columns": 0,
+      "editableSlots": 4,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 1,
+      "slots": [
+        {
+          "order": 1,
+          "id": "000245",
+          "left": -70,
+          "top": -33,
+          "fontSize": 190,
+          "bold": true,
+          "maxChars": 5,
+          "duplicateText": true,
+          "preview": "Summary"
+        },
+        {
+          "order": 2,
+          "id": "000247",
+          "left": 536,
+          "top": 67,
+          "fontSize": 40,
+          "bold": true,
+          "maxChars": 3,
+          "preview": "总结"
+        },
+        {
+          "order": 3,
+          "id": "000249",
+          "left": 560,
+          "top": 135,
+          "fontSize": 18,
+          "maxChars": 6,
+          "duplicateText": true,
+          "preview": "Summary"
+        },
+        {
+          "order": 4,
+          "id": "00027c",
+          "left": 77,
+          "top": 217,
+          "fontSize": 18,
+          "maxChars": 400,
+          "preview": "随着人工智能、大数据和云计算等技术的迅猛发展，这些技…"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "source": "slides/13.slide",
+      "role": "ending",
+      "layoutTag": "结束页",
+      "columns": 0,
+      "editableSlots": 7,
+      "lockedSlots": 0,
+      "tables": [],
+      "charts": [],
+      "pictures": 1,
+      "slots": [
+        {
+          "order": 1,
+          "id": "000281",
+          "left": 34,
+          "top": 190,
+          "fontSize": 230,
+          "bold": true,
+          "maxChars": 3,
+          "preview": "REPLY"
+        },
+        {
+          "order": 2,
+          "id": "000283",
+          "left": 134,
+          "top": 297,
+          "fontSize": 66,
+          "bold": true,
+          "maxChars": 11,
+          "preview": "感谢各位老师的批评指正"
+        },
+        {
+          "order": 3,
+          "id": "000284",
+          "left": 293,
+          "top": 434,
+          "fontSize": 18,
+          "maxChars": 28,
+          "preview": "开 题 答 辩"
+        },
+        {
+          "order": 4,
+          "id": "000287",
+          "left": 275,
+          "top": 573,
+          "fontSize": 16,
+          "maxChars": 10,
+          "preview": "答辩人：李其远"
+        },
+        {
+          "order": 5,
+          "id": "00028d",
+          "left": 530,
+          "top": 573,
+          "fontSize": 16,
+          "maxChars": 10,
+          "preview": "指导教师：查英华"
+        },
+        {
+          "order": 6,
+          "id": "00028a",
+          "left": 785,
+          "top": 573,
+          "fontSize": 16,
+          "maxChars": 10,
+          "preview": "企业导师：徐慧琴"
+        },
+        {
+          "order": 7,
+          "id": "000285",
+          "left": 391,
+          "top": 638,
+          "fontSize": 16,
+          "bold": true,
+          "maxChars": 22,
+          "preview": "计算机与软件学院 2024级 软件工程技术2432班"
+        }
+      ]
+    }
+  ]
+}

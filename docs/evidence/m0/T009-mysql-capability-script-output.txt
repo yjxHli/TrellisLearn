@@ -1,0 +1,29 @@
+﻿+---------------+
+| mysql_version |
++---------------+
+| 8.0.43        |
++---------------+
++-----+--------------------------------------------------------------------------------+-----------------+---------------------------+--------+
+| seq | item                                                                           | expected        | actual                    | passed |
++-----+--------------------------------------------------------------------------------+-----------------+---------------------------+--------+
+|   1 | JSON path generated column returns 1/0                                         | 1,0             | 1,0                       |      1 |
+|   2 | CHECK pairing accepts (rule_version_id=9 + snapshot present)                   | sqlstate=00000  | sqlstate=00000,errno=0    |      1 |
+|   3 | CHECK pairing rejects (rule_version_id=9 without snapshot)                     | sqlstate!=00000 | sqlstate=HY000,errno=3819 |      1 |
+|   4 | CHECK pairing rejects (snapshot present without rule_version_id)               | sqlstate!=00000 | sqlstate=HY000,errno=3819 |      1 |
+|   5 | CHECK TRIM rejects blank VARCHAR value                                         | sqlstate!=00000 | sqlstate=HY000,errno=3819 |      1 |
+|   6 | UNIQUE(active_flag) accepts first active row                                   | sqlstate=00000  | sqlstate=00000,errno=0    |      1 |
+|   7 | UNIQUE(active_flag) rejects second active row                                  | sqlstate!=00000 | sqlstate=23000,errno=1062 |      1 |
+|   8 | UNIQUE(active_flag) allows multiple NULL (superseded) rows                     | sqlstate=00000  | sqlstate=00000,errno=0    |      1 |
+|   9 | UNIQUE nullable column allows multiple NULL values                             | sqlstate=00000  | sqlstate=00000,errno=0    |      1 |
+|  10 | UNIQUE nullable column rejects duplicate non-NULL value                        | sqlstate!=00000 | sqlstate=23000,errno=1062 |      1 |
+|  11 | UNIQUE nullable column accepts distinct non-NULL values                        | sqlstate=00000  | sqlstate=00000,errno=0    |      1 |
+|  12 | Composite FK accepts matching (parent_id, original_file_id)                    | sqlstate=00000  | sqlstate=00000,errno=0    |      1 |
+|  13 | Composite FK rejects mismatched (parent_id from A + file_id from B)            | sqlstate!=00000 | sqlstate=23000,errno=1452 |      1 |
+|  14 | Composite FK creation rejected when parent unique key order is not left-prefix | sqlstate!=00000 | sqlstate=HY000,errno=1822 |      1 |
+|  15 | CHECK TRIM accepts non-blank VARCHAR value                                     | sqlstate=00000  | sqlstate=00000,errno=0    |      1 |
++-----+--------------------------------------------------------------------------------+-----------------+---------------------------+--------+
++----------------+
+| summary        |
++----------------+
+| FAILED_CASES=0 |
++----------------+

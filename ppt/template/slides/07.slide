@@ -1,0 +1,168 @@
+<Slide style={{
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: '#FFFFFF',
+    width: 1280,
+    height: 720
+}}>
+    {/* template-source: slides/07.slide */}
+    {/* 形状 */}
+    <Shape id="0001a9"  preset="ellipse" background={{"gradient":{"stops":[[0,"rgba(0,45,98,0)"],[0.86,"#002D62"]],"type":"circle","fillToRect":{"l":50000,"t":50000,"r":50000,"b":50000}}}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 400, top: 160, width: 480, height: 480, background: 'radial-gradient(circle at 50% 50%,rgba(0,45,98,0) 0%,#002D62 86%)' }} />
+
+    {/* 形状 */}
+    <Shape id="0001aa"  preset="ellipse" background={{"gradient":{"stops":[[0,"rgba(0,45,98,0)"],[0.82,"#002D62"],[0.32,"rgba(0,45,98,.78)"]],"type":"circle","fillToRect":{"l":50000,"t":50000,"r":50000,"b":50000}}}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 478, top: 238, width: 324, height: 324, background: 'radial-gradient(circle at 50% 50%,rgba(0,45,98,0) 0%,#002D62 82%,rgba(0,45,98,.78) 32%)' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001ab"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"研究内容","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":6000,"latin":{"typeface":"汉仪雅酷黑 85W","panose":"020B0904020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 85W","panose":"020B0904020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 531, top: 298, width: 214, height: 203, display: 'flex' }} />
+
+    {/* 分组 */}
+    <Box id="0001b0" style={{ position: 'absolute', left: 872, top: 146, width: 324, height: 254, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 文本框 */}
+      <Shape id="0001ac"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"noAutofit":true},"p":[
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}}},"egTextRun":[
+          {"r":{"t":"患者进行问诊，AI分析后给出具体结果与推荐的建议，包括多种可能的问诊病症和推荐的科室，即从患者提出就医需求分析、AI导诊推荐、科室分配到最终就诊完成形成完整闭环。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]},
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}}},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400}},
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}}},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400}}
+      ]}} style={{ position: 'absolute', left: 0, top: 39, width: 324, height: 215, display: 'flex' }} />
+
+      {/* 分组 */}
+      <Box id="0001af" style={{ position: 'absolute', left: 0, top: 0, width: 116, height: 39, transform: 'scale(1.0001, 1.0001)' }}>
+        {/* 文本框 */}
+        <Shape id="0001ad"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"noAutofit":true},"p":[
+          {"egTextRun":[
+            {"r":{"t":"业务流程","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+          ]},
+          {"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US"}}
+        ]}} style={{ position: 'absolute', left: 0, top: 0, width: 116, height: 39, display: 'flex' }} />
+
+        {/* 连接线 */}
+        <Connector
+          id="0001ae"
+          type="line"
+          style={{ position: 'absolute', left: 13, top: 39, width: 69, height: 0, stroke: '#002D62', strokeWidth: 2 }}
+        />
+      </Box>
+    </Box>
+
+    {/* 分组 */}
+    <Box id="0001b5" style={{ position: 'absolute', left: 872, top: 453, width: 324, height: 183, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 文本框 */}
+      <Shape id="0001b1"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"noAutofit":true},"p":[
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}}},"egTextRun":[
+          {"r":{"t":"重点研究大模型在自然语言理解、智能问诊和智能排班支持中的准确性。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]},
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}}},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400}}
+      ]}} style={{ position: 'absolute', left: 0, top: 39, width: 324, height: 144, display: 'flex' }} />
+
+      {/* 分组 */}
+      <Box id="0001b4" style={{ position: 'absolute', left: 0, top: 0, width: 139, height: 39, transform: 'scale(1.0001, 1.0001)' }}>
+        {/* 文本框 */}
+        <Shape id="0001b2"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+          {"egTextRun":[
+            {"r":{"t":"大模型功能","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+          ]}
+        ]}} style={{ position: 'absolute', left: 0, top: 0, width: 139, height: 39, display: 'flex' }} />
+
+        {/* 连接线 */}
+        <Connector
+          id="0001b3"
+          type="line"
+          style={{ position: 'absolute', left: 13, top: 39, width: 69, height: 0, stroke: '#002D62', strokeWidth: 2 }}
+        />
+      </Box>
+    </Box>
+
+    {/* 分组 */}
+    <Box id="0001ba" style={{ position: 'absolute', left: 62, top: 146, width: 341, height: 254, transform: 'scale(-1, 1)' }}>
+      {/* 文本框 */}
+      <Shape id="0001b6"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"noAutofit":true},"p":[
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}},"algn":1},"egTextRun":[
+          {"r":{"t":"患者模块：个人中心、AI问诊、在线挂号、就诊记录等","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]},
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}},"algn":1},"egTextRun":[
+          {"r":{"t":"医生模块：接诊管理、就诊记录、我的排班等","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]},
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}},"algn":1},"egTextRun":[
+          {"r":{"t":"管理员模块：科室管理、医生管理、排班管理、数据统计管理等","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]}
+      ]}} style={{ position: 'absolute', left: 0, top: 48, width: 341, height: 206, display: 'flex' }} />
+
+      {/* 分组 */}
+      <Box id="0001b9" style={{ position: 'absolute', left: 0, top: 0, width: 172, height: 48, transform: 'scale(1.0001, 1.0001)' }}>
+        {/* 文本框 */}
+        <Shape id="0001b7"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"spAutoFit":true},"p":[
+          {"pPr":{"algn":3},"egTextRun":[
+            {"r":{"t":"主要功能模块","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+          ]}
+        ]}} style={{ position: 'absolute', left: 0, top: 0, width: 172, height: 39, display: 'flex' }} />
+
+        {/* 连接线 */}
+        <Connector
+          id="0001b8"
+          type="line"
+          style={{ position: 'absolute', left: 13, top: 48, width: 69, height: 0, stroke: '#002D62', strokeWidth: 2 }}
+        />
+      </Box>
+    </Box>
+
+    {/* 分组 */}
+    <Box id="0001bf" style={{ position: 'absolute', left: 79, top: 453, width: 324, height: 201, transform: 'scale(-1, 1)' }}>
+      {/* 文本框 */}
+      <Shape id="0001bb"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"noAutofit":true},"p":[
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}},"algn":1},"egTextRun":[
+          {"r":{"t":"系统围绕患者、医生和管理员三大核心角色构建差异化功能体系，需要明确不同角色在预约管理中的职责边界。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]},
+        {"pPr":{"lnSpc":{"spcPct":{"val":150000}},"algn":1},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"262626"}}},"lang":"zh-CN","altLang":"en-US","sz":1400}}
+      ]}} style={{ position: 'absolute', left: 0, top: 39, width: 324, height: 162, display: 'flex' }} />
+
+      {/* 分组 */}
+      <Box id="0001be" style={{ position: 'absolute', left: 0, top: 0, width: 191, height: 46, transform: 'scale(1.0001, 1.0001)' }}>
+        {/* 文本框 */}
+        <Shape id="0001bc"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"rtlCol":false,"noAutofit":true},"p":[
+          {"pPr":{"algn":3},"egTextRun":[
+            {"r":{"t":"系统角色与权限","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+          ]}
+        ]}} style={{ position: 'absolute', left: 0, top: 0, width: 191, height: 46, display: 'flex' }} />
+
+        {/* 连接线 */}
+        <Connector
+          id="0001bd"
+          type="line"
+          style={{ position: 'absolute', left: 13, top: 39, width: 69, height: 0, stroke: '#002D62', strokeWidth: 2 }}
+        />
+      </Box>
+    </Box>
+
+    {/* 分组 */}
+    <Box id="0001c3" style={{ position: 'absolute', left: 487, top: 34, width: 305, height: 108, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 文本框 */}
+      <Shape id="0001c0"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"lIns":128016,"tIns":64008,"rIns":128016,"bIns":64008,"spAutoFit":true},"p":[
+        {"pPr":{"algn":2},"egTextRun":[
+          {"r":{"t":"内容与方法","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","sz":3360,"latin":{"typeface":"汉仪雅酷黑 85W","panose":"020B0904020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 85W","panose":"020B0904020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]}
+      ]}} style={{ position: 'absolute', left: 0, top: 0, width: 305, height: 68, display: 'flex' }} />
+
+      {/* 文本框 */}
+      <Shape id="0001c1"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"lIns":128016,"tIns":64008,"rIns":128016,"bIns":64008,"spAutoFit":true},"p":[
+        {"pPr":{"algn":2},"egTextRun":[
+          {"r":{"t":"Content and Methods","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"en-US","altLang":"zh-CN","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]},
+        {"pPr":{"algn":2},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"zh-CN","altLang":"en-US","sz":1400}}
+      ]}} style={{ position: 'absolute', left: 0, top: 49, width: 305, height: 59, display: 'flex' }} />
+
+      {/* 连接线 */}
+      <Connector
+        id="0001c2"
+        type="line"
+        style={{ position: 'absolute', left: 91, top: 88, width: 123, height: 0, stroke: '#002D62', strokeWidth: 4 }}
+      />
+    </Box>
+
+    {/* 图片 */}
+    <Picture id="0001c4" src="assets/15F2E776B55E83F3C9928E3C8135D7C3B97CF7EDAA56764D880FFB970D1E50EE.png" style={{ position: "absolute", left: 11, top: 17, width: 310, height: 57 }} objectFit="fill" prstGeom={{"avLst":{},"prst":5}} />
+</Slide>

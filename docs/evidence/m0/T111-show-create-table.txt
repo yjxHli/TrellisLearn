@@ -1,0 +1,19 @@
+﻿*************************** 1. row ***************************
+       Table: dependency_history
+Create Table: CREATE TABLE `dependency_history` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `dependency_id` bigint unsigned DEFAULT NULL,
+  `prerequisite_public_id` binary(16) NOT NULL,
+  `dependent_public_id` binary(16) NOT NULL,
+  `event_type` varchar(16) NOT NULL,
+  `before_snapshot` json DEFAULT NULL,
+  `after_snapshot` json DEFAULT NULL,
+  `decision_reason` text NOT NULL,
+  `actor` varchar(32) NOT NULL,
+  `occurred_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_dependency_history_occurred` (`occurred_at`,`id`),
+  KEY `idx_dependency_history_dependency_id` (`dependency_id`),
+  CONSTRAINT `fk_dependency_history_dependency` FOREIGN KEY (`dependency_id`) REFERENCES `knowledge_dependency` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `chk_dependency_history_event_type` CHECK ((`event_type` in (_utf8mb4'proposed',_utf8mb4'confirmed',_utf8mb4'rejected',_utf8mb4'changed',_utf8mb4'revoked',_utf8mb4'archived')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci

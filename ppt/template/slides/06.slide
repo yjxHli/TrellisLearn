@@ -1,0 +1,70 @@
+<Slide style={{
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: '#F5F5FA',
+    width: 1280,
+    height: 720
+}}>
+    {/* template-source: slides/06.slide */}
+    {/* 形状 */}
+    <Shape id="000198"  preset="rect" background={{"color":"#002D62"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 0, top: 186, width: 1280, height: 353, background: '#002D62' }} />
+
+    {/* 分组 */}
+    <Box id="00019b" style={{ position: 'absolute', left: 649, top: 291, width: 510, height: 88, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 文本框 */}
+      <Shape id="000199"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"lIns":128016,"tIns":64008,"rIns":128016,"bIns":64008,"spAutoFit":true},"p":[
+        {"egTextRun":[
+          {"r":{"t":"内容与方法","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":3360,"latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ]}
+      ]}} style={{ position: 'absolute', left: 0, top: 0, width: 510, height: 68, display: 'flex' }} />
+
+      {/* 文本框 */}
+      <Shape id="00019a"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"lIns":128016,"tIns":64008,"rIns":128016,"bIns":64008,"spAutoFit":true},"p":[
+        {"egTextRun":[
+          {"r":{"t":"Content and Method","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":1400,"latin":{"typeface":"思源黑体 CN Light"},"ea":{"typeface":"思源黑体 CN Light"},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}},
+          {"r":{"t":"s","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":1400,"latin":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"ea":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122}}}}
+        ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":1400}}
+      ]}} style={{ position: 'absolute', left: 0, top: 52, width: 510, height: 36, display: 'flex' }} />
+    </Box>
+
+    {/* 分组 */}
+    <Box id="00019e" style={{ position: 'absolute', left: 649, top: 239, width: 186, height: 39, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 形状 */}
+      <Shape id="00019c"  preset="roundRect" adjustValues={[50]} background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"avLst":{"gd":[{"name":"adj","fmla":"val 50000"}]},"prst":26}} style={{ position: 'absolute', left: 0, top: 1, width: 186, height: 37, background: '#FFFFFF', borderRadius: 19 }} />
+
+      {/* 文本框 */}
+      <Shape id="00019d"  preset="rect" prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"rtlCol":false,"spAutoFit":true},"p":[
+        {"egTextRun":[
+          {"r":{"t":"Part 02","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"002D62"}}},"lang":"en-US","altLang":"zh-CN","b":true,"latin":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"汉仪雅酷黑 65W","panose":"020B0604020202020204","pitchFamily":34,"charset":-122},"cs":{"typeface":"思源黑体 CN Light","panose":"020B0300000000000000","pitchFamily":34,"charset":-122},"sz":1800}}}
+        ]}
+      ]}} style={{ position: 'absolute', left: 38, top: 0, width: 108, height: 39, display: 'flex' }} />
+    </Box>
+
+    {/* 连接线 */}
+    <Connector
+      id="00019f"
+      type="line"
+      style={{ position: 'absolute', left: 666, top: 388, width: 123, height: 0, stroke: '#FFFFFF', strokeWidth: 4 }}
+    />
+
+    {/* 分组 */}
+    <Box id="0001a2" style={{ position: 'absolute', left: 0, top: 169, width: 1280, height: 387, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 形状 */}
+      <Shape id="0001a0"  preset="rect" rotate={180} background={{"color":"#002D62"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 7, background: '#002D62' }} />
+
+      {/* 形状 */}
+      <Shape id="0001a1"  preset="rect" rotate={180} background={{"color":"#002D62"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 0, top: 379, width: 1280, height: 7, background: '#002D62' }} />
+    </Box>
+
+    {/* 分组 */}
+    <Box id="0001a5" style={{ position: 'absolute', left: 205, top: 226, width: 272, height: 272, transform: 'scale(1.0001, 1.0001)' }}>
+      {/* 形状 */}
+      <Shape id="0001a3"  preset="ellipse" background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 0, top: 0, width: 272, height: 272, background: '#FFFFFF' }} />
+
+      {/* 图片 */}
+      <Picture id="0001a4" src="assets/F2F6754226EC7C65C2E2D9AD286864D1A62B8A6742EEC3D301AF84F5C1342DFF.png" style={{ position: "absolute", left: 9, top: 9, width: 253, height: 253 }} objectFit="fill" prstGeom={{"avLst":{},"prst":5}} />
+    </Box>
+
+    {/* 图片 */}
+    <Picture id="0001a6" src="assets/15F2E776B55E83F3C9928E3C8135D7C3B97CF7EDAA56764D880FFB970D1E50EE.png" style={{ position: "absolute", left: 11, top: 17, width: 310, height: 57 }} objectFit="fill" prstGeom={{"avLst":{},"prst":5}} />
+</Slide>

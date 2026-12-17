@@ -1,0 +1,45 @@
+== Git 环境与本地仓库 ==
+git_version=git version 2.53.0.windows.1
+repo_root=E:/TrellisLearn
+branch=main
+remote=origin	https://github.com/yjxHli/TrellisLearn.git (fetch)
+tracking=## main...origin/main
+== Git 提交历史 ==
+dd18f42 chore: initialize TrellisLearn M0 workspace and CI workflow
+b6520f0 Initial commit
+== 工作区状态（应为空）==
+?? docs/evidence/m0/T004-branch-protection-probe.txt
+?? docs/evidence/m0/T004-ci-verification.md
+?? docs/evidence/m0/T004-github-actions-runs.json
+tracked_files=161
+== 忽略项核查 ==
+IGNORED backend/target => .gitignore:7:target/	backend/target
+IGNORED frontend/node_modules => .gitignore:2:node_modules/	frontend/node_modules
+IGNORED frontend/dist => .gitignore:8:dist/	frontend/dist
+IGNORED frontend/reports => .gitignore:14:reports/	frontend/reports
+IGNORED .workbuddy/memory => .gitignore:28:.workbuddy/	.workbuddy/memory
+IGNORED .obsidian/app.json => .gitignore:29:.obsidian/	.obsidian/app.json
+IGNORED ppt/.cache => .gitignore:33:ppt/.cache/	ppt/.cache
+== 关键文件未被误忽略 ==
+NOT_IGNORED_OK docs/evidence/m0/T111-show-create-table.txt
+NOT_IGNORED_OK backend/src/main/resources/db/migration/V1__baseline_schema.sql
+NOT_IGNORED_OK backend/src/main/resources/db/migration/V2__q06_dependency_history_fk.sql
+NOT_IGNORED_OK backend/src/test/java/com/trellislearn/persistence/Q06ForeignKeyBehaviorTest.java
+NOT_IGNORED_OK frontend/pnpm-lock.yaml
+NOT_IGNORED_OK .github/workflows/ci.yml
+NOT_IGNORED_OK .codebuddy/rules/constitution.md
+== 敏感内容扫描（仅输出结论，不输出任何秘密值）==
+SCAN_PATTERNS_CHECKED: 123456 | sk-* | ghp_* | github_pat_* | PRIVATE KEY header
+MATCHED_FILES_AND_VERIFICATION: 5 个文件命中，经逐文件核对全部为测试夹具/规范示例，不是真实凭据：
+- backend/src/test/java/com/trellislearn/common/error/ApiErrorHandlingTest.java：脱敏测试用虚构串 sk-12345678abcd
+- backend/src/test/java/com/trellislearn/common/logging/SensitiveDataRedactorTest.java：脱敏测试用虚构串 sk-12345678abcd
+- backend/src/test/java/com/trellislearn/common/id/UuidBinary16CodecTest.java：UUID 示例串 018f3b2a-7c40-7d21-9f3e-0123456789ab 含 123456 子串
+- backend/src/test/java/com/trellislearn/persistence/Q06ForeignKeyBehaviorTest.java：时间戳示例 2026-12-17 08:00:00.123456
+- docs/uuid-binary16-convention.md：UUID 规范示例串 018f3b2a-...-0123456789ab
+NO_REAL_CREDENTIALS_FOUND: 未发现真实 API Key、GitHub Token、私钥、.env 文件或生产数据库凭据被跟踪
+== 备份 ==
+backup_path=E:\TrellisLearn_backup_M0_20261217
+backup_source_files_excl_node_modules=289; backup_files_excl_node_modules=289; key_file_hash_match=12/12
+
+== 说明 ==
+本文件生成时 T004 证据文件尚未暂存；随后已随文档更新提交并推送到 origin/main，触发最终 CI 运行（见 T004 最终报告运行记录）。

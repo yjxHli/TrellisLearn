@@ -1,0 +1,5 @@
+﻿Backup path: E:\TrellisLearn_backup_M0_20261217
+Source files (Get-ChildItem): 7506, bytes: 173424987
+Backup files: 29070, bytes: 779368882
+Key file SHA-256 match: all 12 checked = True
+Note: robocopy materializes pnpm node_modules junctions/symlinks as real files, so backup file count is larger; source tree untouched.

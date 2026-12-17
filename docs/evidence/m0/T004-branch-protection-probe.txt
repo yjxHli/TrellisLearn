@@ -1,0 +1,2 @@
+﻿rules_http=200 rules_body=[]
+protection_probe_http=401 (需要管理员认证读取分支保护配置；未读取或输出任何凭据)

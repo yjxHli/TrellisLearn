@@ -1,95 +1,77 @@
-﻿[
+{
+  "repository": "https://github.com/yjxHli/TrellisLearn",
+  "workflow": ".github/workflows/ci.yml",
+  "collectedAt": "2026-12-17T07:24:48Z",
+  "source": "GitHub Actions REST API observed outputs (see T004-ci-verification.md)",
+  "runs": [
     {
-        "runId":  49998680019,
-        "headSha":  "dd18f42335e61fcd3c1892970b5d2b48685389f5",
-        "branch":  "main",
-        "event":  "push",
-        "status":  "completed",
-        "conclusion":  "success",
-        "createdAt":  "2026-12-17T07:12:56Z",
-        "updatedAt":  "2026-12-17T07:14:35Z",
-        "htmlUrl":  "https://github.com/yjxHli/TrellisLearn/actions/runs/49998680019",
-        "jobs":  [
-                     {
-                         "id":  154119408258,
-                         "name":  "Backend (Java 21 + MySQL 8.0.43)",
-                         "status":  "completed",
-                         "conclusion":  "success",
-                         "failedSteps":  [
-
-                                         ]
-                     },
-                     {
-                         "id":  154119408595,
-                         "name":  "Frontend (Node 24 + pnpm)",
-                         "status":  "completed",
-                         "conclusion":  "success",
-                         "failedSteps":  [
-
-                                         ]
-                     }
-                 ]
+      "runId": 49998680019,
+      "headSha": "dd18f42335e61fcd3c1892970b5d2b48685389f5",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "htmlUrl": "https://github.com/yjxHli/TrellisLearn/actions/runs/49998680019",
+      "jobs": [
+        {"id": 154119408258, "name": "Backend (Java 21 + MySQL 8.0.43)", "conclusion": "success", "failedSteps": []},
+        {"id": 154119408595, "name": "Frontend (Node 24 + pnpm)", "conclusion": "success", "failedSteps": []}
+      ]
     },
     {
-        "runId":  49999062319,
-        "headSha":  "4ed8ce1b33af3a06a85b13b957c492bf2622f72f",
-        "branch":  "chore/t004-failure-check",
-        "event":  "push",
-        "status":  "completed",
-        "conclusion":  "failure",
-        "createdAt":  "2026-12-17T07:15:26Z",
-        "updatedAt":  "2026-12-17T07:16:14Z",
-        "htmlUrl":  "https://github.com/yjxHli/TrellisLearn/actions/runs/49999062319",
-        "jobs":  [
-                     {
-                         "id":  154120644596,
-                         "name":  "Backend (Java 21 + MySQL 8.0.43)",
-                         "status":  "completed",
-                         "conclusion":  "failure",
-                         "failedSteps":  [
-                                             "Backend build and tests (real MySQL 8.0.43)"
-                                         ]
-                     },
-                     {
-                         "id":  154120645168,
-                         "name":  "Frontend (Node 24 + pnpm)",
-                         "status":  "completed",
-                         "conclusion":  "failure",
-                         "failedSteps":  [
-                                             "Vitest unit tests"
-                                         ]
-                     }
-                 ]
+      "runId": 49999062319,
+      "headSha": "4ed8ce1b33af3a06a85b13b957c492bf2622f72f",
+      "branch": "chore/t004-failure-check",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "htmlUrl": "https://github.com/yjxHli/TrellisLearn/actions/runs/49999062319",
+      "purpose": "temporary failure probe (reverted afterwards, branch deleted)",
+      "jobs": [
+        {"id": 154120644596, "name": "Backend (Java 21 + MySQL 8.0.43)", "conclusion": "failure", "failedSteps": ["Backend build and tests (real MySQL 8.0.43)"]},
+        {"id": 154120645168, "name": "Frontend (Node 24 + pnpm)", "conclusion": "failure", "failedSteps": ["Vitest unit tests"]}
+      ]
     },
     {
-        "runId":  49999287410,
-        "headSha":  "4d7e446be3b98fb7dd6d131ede9b2f0ec2e62314",
-        "branch":  "chore/t004-failure-check",
-        "event":  "push",
-        "status":  "completed",
-        "conclusion":  "success",
-        "createdAt":  "2026-12-17T07:16:55Z",
-        "updatedAt":  "2026-12-17T07:18:07Z",
-        "htmlUrl":  "https://github.com/yjxHli/TrellisLearn/actions/runs/49999287410",
-        "jobs":  [
-                     {
-                         "id":  154121381787,
-                         "name":  "Frontend (Node 24 + pnpm)",
-                         "status":  "completed",
-                         "conclusion":  "success",
-                         "failedSteps":  [
-
-                                         ]
-                     },
-                     {
-                         "id":  154121382257,
-                         "name":  "Backend (Java 21 + MySQL 8.0.43)",
-                         "status":  "completed",
-                         "conclusion":  "success",
-                         "failedSteps":  [
-
-                                         ]
-                     }
-                 ]
+      "runId": 49999287410,
+      "headSha": "4d7e446be3b98fb7dd6d131ede9b2f0ec2e62314",
+      "branch": "chore/t004-failure-check",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "htmlUrl": "https://github.com/yjxHli/TrellisLearn/actions/runs/49999287410",
+      "purpose": "probe reverted and re-run (branch deleted afterwards)",
+      "jobs": [
+        {"name": "Backend (Java 21 + MySQL 8.0.43)", "conclusion": "success", "failedSteps": []},
+        {"name": "Frontend (Node 24 + pnpm)", "conclusion": "success", "failedSteps": []}
+      ]
+    },
+    {
+      "runId": 49999800270,
+      "headSha": "f75c8f5acfb425e89e905e5c638974e228c3a113",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "htmlUrl": "https://github.com/yjxHli/TrellisLearn/actions/runs/49999800270",
+      "note": "docs/evidence-only commit; frontend success; backend step failed in 0s before Maven execution and produced no surefire reports; same tree passed on retry run 50000205999",
+      "jobs": [
+        {"id": 154123063222, "name": "Backend (Java 21 + MySQL 8.0.43)", "conclusion": "failure", "startedAt": "2026-12-17T07:20:39Z", "completedAt": "2026-12-17T07:21:18Z", "failedSteps": ["Backend build and tests (real MySQL 8.0.43)"], "failedStepStartedAt": "2026-12-17T07:21:13Z", "failedStepCompletedAt": "2026-12-17T07:21:13Z"},
+        {"id": 154123063506, "name": "Frontend (Node 24 + pnpm)", "conclusion": "success", "failedSteps": []}
+      ]
+    },
+    {
+      "runId": 50000205999,
+      "headSha": "c426b26241f967e5cc308049ba2439def26ef222",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "htmlUrl": "https://github.com/yjxHli/TrellisLearn/actions/runs/50000205999",
+      "note": "empty commit retrigger on identical code tree to f75c8f5",
+      "jobs": [
+        {"name": "Backend (Java 21 + MySQL 8.0.43)", "conclusion": "success", "startedAt": "2026-12-17T07:23:03Z", "completedAt": "2026-12-17T07:24:23Z", "failedSteps": []},
+        {"name": "Frontend (Node 24 + pnpm)", "conclusion": "success", "startedAt": "2026-12-17T07:23:08Z", "completedAt": "2026-12-17T07:24:17Z", "failedSteps": []}
+      ]
     }
-]
+  ]
+}

@@ -13,8 +13,16 @@
 | 正常主分支首次 CI | `main` | `dd18f42` | `49998680019` | **success** | https://github.com/yjxHli/TrellisLearn/actions/runs/49998680019 |
 | 临时失败探针验证失败阻断 | `chore/t004-failure-check` | `4ed8ce1` | `49999062319` | **failure** | https://github.com/yjxHli/TrellisLearn/actions/runs/49999062319 |
 | 回滚探针后恢复验证 | `chore/t004-failure-check` | `4d7e446` | `49999287410` | **success** | https://github.com/yjxHli/TrellisLearn/actions/runs/49999287410 |
+| 文档证据提交首次运行（瞬时失败） | `main` | `f75c8f5` | `49999800270` | failure（见下方说明） | https://github.com/yjxHli/TrellisLearn/actions/runs/49999800270 |
+| 空提交重试验证（同树内容） | `main` | `c426b26` | `50000205999` | **success** | https://github.com/yjxHli/TrellisLearn/actions/runs/50000205999 |
 
 完整 API 摘要（含各 Job 状态与失败步骤）：`docs/evidence/m0/T004-github-actions-runs.json`
+
+### 文档提交瞬时失败说明（Run 49999800270）
+- 提交 `f75c8f5` 仅新增 `docs/evidence/m0/T004-*` 与更新 `tasks.md`，未改动任何源码、测试、依赖或构建配置。
+- 该次运行中 `Frontend (Node 24 + pnpm)` 成功；`Backend (Java 21 + MySQL 8.0.43)` 在步骤 `Backend build and tests (real MySQL 8.0.43)` 启动后 0 秒内失败（`started_at` 与 `completed_at` 同为 `2026-12-17T07:21:13Z`），无 surefire 报告产物生成，未进入 Maven 编译/测试阶段。
+- 随后以空提交 `c426b26`（与 `f75c8f5` 代码树完全一致）重新触发 Run `50000205999`，后端与前端 Job 全部 success。
+- 结论：按可见事实记录为一次运行器/启动阶段的瞬时失败，而非代码或测试失败；不隐瞒该次失败记录。日志下载需要 GitHub 认证（公开 API 返回 403），按授权未读取或输出任何凭据，因此未取得更细日志。
 
 ### 正常执行（Run 49998680019）
 - `Backend (Java 21 + MySQL 8.0.43)`：success

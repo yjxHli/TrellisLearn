@@ -10,7 +10,7 @@
 | T001 | 已完成 | `docs/evidence/m0/T001-*` |
 | T002 | 已完成 | `docs/evidence/m0/T002-T005-T007-backend-unit-tests.txt` |
 | T003 | 已完成 | `docs/evidence/m0/T003-frontend-*` |
-| T004 | **已完成（专项收尾）** | `docs/evidence/m0/T004-ci-verification.md`；GitHub Actions Run `49998680019` success、`49999062319` failure（失败阻断验证）、`49999287410` success（恢复验证）；远程 `https://github.com/yjxHli/TrellisLearn`，CI 配置 `.github/workflows/ci.yml` |
+| T004 | **已完成（专项收尾）** | `docs/evidence/m0/T004-ci-verification.md`；GitHub Actions Run `49998680019` success、`49999062319` failure（失败阻断验证）、`49999287410` success（恢复验证）、`50000205999` success（空提交重试，代码树与 `f75c8f5` 一致）；远程 `https://github.com/yjxHli/TrellisLearn`，CI 配置 `.github/workflows/ci.yml` |
 | T005 | 已完成 | `docs/evidence/m0/T002-T005-T007-backend-unit-tests.txt` |
 | T006 | 已完成 | `docs/evidence/m0/T006-frontend-vitest.txt` |
 | T007 | 已完成 | `docs/evidence/m0/T007-uuid-codec.txt` |

@@ -1,34 +1,38 @@
 # TrellisLearn 技术实施方案（plan.md）
 
-> **版本：** 0.13（基于 v0.12.1；2026-12-15 第二阶段统一修订 + 2026-12-16 一致性校准与架构复核签核）  
+> **版本：** 0.16（基于 v0.15；2026-12-18 M1 正式验收后文档一致性收尾）  
 > **编制日期：** 2026-12-14  
-> **修订日期：** 2026-12-14（v0.12，Q-01 / Q-04 / Q-06 裁决落文）；2026-12-15（v0.12.1 定点修订；v0.13 补充字段状态、API/DTO/流程/门禁说明）；2026-12-16（一致性校准并完成架构复核签核）  
-> **状态：** **已冻结签核（2026-12-16 完成 v0.13 修订后架构复核与冻结签核）**；当前仅获得 **M0 阶段（`T001`～`T013` + `T111`/`T112`）启动授权**，M1+ 业务开发、部署与上线仍须按治理流程另行取得授权  
+> **修订日期：** 2026-12-14（v0.12，Q-01 / Q-04 / Q-06 裁决落文）；2026-12-15（v0.12.1 定点修订；v0.13 补充字段状态、API/DTO/流程/门禁说明）；2026-12-16（一致性校准并完成架构复核签核）；2026-12-18（v0.14 批次一阶段范围受控修订：D-M1-03 / D-M1-04 B 类 / ISS-07 Owner 身份；v0.15 M1 收尾：D-M1-01/D-M1-02/D-M1-04 A 类/D-M1-05/D-M1-06 设计与实现校准）；2026-12-18（v0.16 M1 正式验收后 2.3.1/2.3.2/7.5/7.6 现状与 19.4 台账一致性收尾）  
+> **状态：** **M0 已完成**；**M1 已获授权并完成主体实施与收尾工作；M1 正式验收通过（2026-12-18，依据实际测试与证据：后端 139/139、前端 23/23、E2E 1/1）**；**M2/M3/M4/M5 尚未启动，M1 通过不自动授予 M2 启动授权**；**v0.16 为 M1 正式验收后的文档一致性收尾修订，待项目所有者复核签核**  
 > **治理依据：** `.codebuddy/rules/constitution.md` v3.2（工程治理最高优先）、`AGENTS.md` v3.2（执行协议）  
 > **业务依据：** `spec.md` v0.9.8（**2026-12-16 已冻结签核**）  
 > **数据库依据：** `db-design.md`（**2026-12-16 定稿签核版**，含第 19.4 节待关闭事项台账）  
-> **适用范围：** 为后续 `tasks.md`、接口设计、页面设计、测试设计和 M0 阶段实施提供技术蓝图；本文件不构成 M1+ 业务开发、部署或上线授权。
+> **适用范围：** 为 `tasks.md`、接口设计、页面设计、测试设计与 M1 实施提供技术蓝图；本文件不构成 M2/M3/M4/M5 业务开发、部署或上线授权。
 
 **冻结与落文说明（2026-12-14 原基线冻结；2026-12-15 v0.13 修订；2026-12-16 完成复核签核）**
 
 **原冻结与第二阶段修订签核状态**：本文件原技术基线于 2026-12-14 冻结；2026-12-15 按项目所有者对 D-02～D-14 的批准形成 v0.13；2026-12-16 同步更新 1.1 基线引用、4.6.4/4.6.5 词表口径与 6.2 测试用例状态码后，**经项目所有者确认完成 v0.13 架构复核与冻结签核**。**文档冻结与裁决落文不等于实现完成，也不等于验证通过。**
 
-**已裁决并落文、但未实现/未验证：**
+**2026-12-18 v0.14 阶段范围受控修订说明**：按项目所有者已批准的 **D-M1-03（方案 1）**、**D-M1-04 B 类（方案 B1）**、**ISS-07（方案 O-3）** 修订 `plan.md` 的里程碑范围、生命周期职责边界、AC-21 阶段归属与 Q-04 Owner 身份/审计主体说明。本次修订仅落文阶段范围与设计口径，**未修改 `spec.md`/`db-design.md`**，未新增字段、表、受控词表或 DDL。
 
-- **Q-01**：撤销后同端点重建必须进入「待确认」；规则见 `spec.md` 8.1.2、`plan.md` 2.3.2/4.2/6.2。**未实现、未验证。**
-- **Q-04**：结果未知调用的 Owner 人工核查流程（结论 A/B/C/D、审计与账本边界）；规则见 `spec.md` 8.12.3.1、`db-design.md` 9.4～9.6/11.1/15.3、`plan.md` 4.2/4.3/5.5.1/6.2。**未实现、未验证。**
-- **Q-06**：`DependencyHistory.dependency_id` 采用 `ON DELETE SET NULL`；见 `db-design.md` 4.10/15.1/15.3、`plan.md` 2.3.2/4.2/5.5/6.1/6.2。**DDL 未落地，MySQL 实测与集成测试未执行。**
+**2026-12-18 v0.15 M1 收尾设计与实施校准**：按已批准决策完成 D-M1-01（AC-25 重上传匹配与目标选择/版本追加/旧评估保留/计划提议）、D-M1-02（AC-04 分析后重复检测与三选项裁决，选择前不产生知识数据变更）、D-M1-04 A 类（依赖变化→pending `AdaptationProposal`）、D-M1-05（Q-04 C-2 受控执行结果证据）、D-M1-06（T109 真实 MySQL 并发核查测试）及 ISS-07 Owner O-3 的实现与验证。**未修改 `spec.md` 与 `db-design.md`，未新增数据库字段、表、枚举/CHECK 或 DDL 迁移**；设计细节见 4.6.2、4.6.6 及 `docs/evidence/m1/M1-remaining-decisions-closure-report.md`。**M1 正式验收通过（2026-12-18）**，但 M2 启动仍须项目所有者另行授权。
+
+**已裁决并落文、且 M1 范围已实现/验证：**
+
+- **Q-01**：撤销后同端点重建必须进入「待确认」；规则见 `spec.md` 8.1.2、`plan.md` 2.3.2/4.2/6.2。**M1 实现与验证已完成（T103/T104/T113，证据见 `tasks.md` 与 `M1-final-backend-tests.log`）。**
+- **Q-04**：结果未知调用的 Owner 人工核查流程（结论 A/B/C/D、审计与账本边界）；规则见 `spec.md` 8.12.3.1、`db-design.md` 9.4～9.6/11.1/15.3、`plan.md` 4.2/4.3/5.5.1/6.2。**M1 已实现主体、C-2 受控执行结果证据、T109 真实 MySQL 并发测试及 ISS-07 Owner O-3 身份/审计主体并留存证据。**
+- **Q-06**：`DependencyHistory.dependency_id` 采用 `ON DELETE SET NULL`；见 `db-design.md` 4.10/15.1/15.3、`plan.md` 2.3.2/4.2/5.5/6.1/6.2。**M1 规则、DDL、MySQL 实测与集成测试证据已留存。**
 
 **仍为能力缺口（Plan 范围决定，非裁决）：** Q-02（历史分支快照）、Q-03/Q-07（导出任务幂等键与步骤级检查点），本版不扩展，不得表述为已解决。
 
-**DB Design 19.4 所列 40 项实施验证尚未执行**，不得标记为验证通过。
+**DB Design 19.4 的 40 项实施验证按最新台账区分状态（详见 7.6）**：DDL-01～05 已于 2026-12-17 关闭；IMP-01 已按 T016/T017 完成 M1 设计评审、实现与恢复测试（DB Design 原文状态冲突已登记，待项目所有者处理）；TST-03 为部分完成（Q-06 撤销依赖集成测试 6 项通过，连接池/并发/锁等待压测 T061 属 M5 未开始）；其余 M4/M5 验证项尚未执行，不得标记为验证通过。
 
 **冻结边界：**
 
-1. 后续 `tasks.md` 可以依据本技术基线进行任务规划，但必须继承上述未实现/未验证事项与验证门槛。
+1. 后续 `tasks.md` 可以依据本技术基线进行任务规划，但必须继承上述能力缺口、M4/M5 未执行验证事项与验证门槛；M1 已通过验收的范围以 `tasks.md` 与 `docs/evidence/m1/` 证据为准，不因此提前关闭后续阶段验证。
 2. 已裁决事项按裁决实现，**不得回退为候选方案**，也不得擅自替换方案；涉及新的业务规则变更仍须遵循 `AGENTS.md` 熔断机制。
 3. 若后续裁决改变业务规则、技术方案、接口契约或关键约束，必须先更新对应权威文档，再恢复相关实施。
-4. 本文件（v0.13）、`spec.md` v0.9.8 与 `db-design.md`（2026-12-16 定稿签核版）均已于 2026-12-16 完成冻结/定稿签核；**文档冻结不自动构成全部开发、部署或上线授权**（当前仅获准启动 M0 阶段 `T001`～`T013` 及 `T111`/`T112`，M1+ 业务开发、部署与上线仍须按治理流程另行取得授权）。
+4. `spec.md` v0.9.8 与 `db-design.md`（2026-12-16 定稿签核版）已完成签核；`plan.md` v0.15 为 2026-12-18 M1 收尾修订（待项目所有者复核签核）；**M0 已完成，M1 已获授权并完成主体与收尾工作、M1 正式验收通过；M1 通过不自动授予 M2/M3/M4/M5 启动授权、部署或上线授权**，后续阶段启动仍须按治理流程另行取得项目所有者授权。
 
 ---
 
@@ -167,6 +171,10 @@ stateDiagram-v2
 
 图中只画出 Spec 8.8.5 明确列出的转换；待整理、待确认、待复核的其他转换条件须按对应场景/REQ 实现，不得由该图推断。回收站与彻底删除不是知识点生命周期第七/第八态；缓冲区状态属于 KnowledgeEntry；删除流程另由 DeletionTombstone 管理。
 
+- **M1 基础生命周期治理责任（2026-12-18 D-M1-03 方案 1）**：AC-172～177 的**基础生命周期治理属于 M1 正式验收责任范围**，由 M1 任务承接：归档知识不得进入新计划、推荐和日常任务，并保留知识内容、来源、历史评估、学习记录及必要关联；废弃知识不得进入新计划、推荐、正式任务和新的前置判断，并保留历史与必要关联；已归档恢复为有效必须经过审核和用户确认，已废弃重新启用必须重新审核内容并经用户确认，不得自动恢复；归档、废弃不得自动删除历史学习、测试及必要审计记录；存在下游有效依赖时必须触发依赖待复核，不得静默解除、转移或虚构替代关系。M4 仅负责回收站、30 天恢复、彻底删除及逐项确认、删除墓碑等完整数据治理，并复用/回归 M1 已建立的基础生命周期与依赖复核能力，不再把 AC-172～177 作为 M4 重复主要实施责任。
+- **当前实现与验收状态（2026-12-18 已完成）**：按 D-M1-03 方案 1，T122/T123 已实现并通过验收——生命周期 confirm/archive/deprecate/restore 状态流转、审核恢复与废弃重新审核、状态变更原因/操作来源/历史与审计、计划过滤、下游有效依赖触发 `dependency_review` 待复核及查询/处理闭环均已落地；保留知识内容/来源/历史评估/学习记录与必要关联，不静默解除/转移/虚构替代。AC-172～177 已纳入 M1 正式验收通过（`KnowledgeLifecycleApiTest`、`lifecycle.spec.ts`、E2E；证据 `docs/evidence/m1/T122-T125-backend-tests.log`、`M1-final-backend-tests.log` 139/139、`T032-e2e-run.log`）；未新增生命周期状态、字段或受控词值。详细 API 与状态转换口径见 4.6.6。
+- **AC-173 替代知识点关系边界（保留）**：当前数据库没有明确的替代知识点关系字段或独立结构；不得自动虚构替代知识点、不得因知识点废弃自动创建替代关系、不得静默转移下游依赖，不存在替代对象时必须如实保留事实；当前实现以既有 `knowledge_dependency` / `dependency_review` / `impact_snapshot` 如实表达依赖待复核与无替代对象事实，未新增替代关系字段或表。后续如项目需要更完整的结构化替代关系能力，须单独进入 D-01 与 DDL 门禁流程并修订 `db-design.md`，本版不擅自扩展。
+
 #### 2.3.2 依赖关系
 
 ```mermaid
@@ -209,11 +217,13 @@ stateDiagram-v2
 - **纯文字修订不退回**：仅修订 `rationale` 等说明文字，且端点与 `dependency_kind` 均未改变时，视为文档性修订：保持当前状态（已生效仍为已生效，待确认仍为待确认），追加 `changed` 历史，不要求重新确认，也不生成计划调整提议。文字修订不得夹带类型或端点变化。
 - **实质变更与文字修订由后端判定**：语义是否实质变化由后端比对端点与 `dependency_kind` 得出，客户端不得自行声明「仅文字修订」以规避重新确认；端点变化不允许通过修订接口完成，须走替换接口（或撤销后按替换检测规则处理）。
 - **历史与影响分析**：所有修订（含纯文字修订）都必须追加 `DependencyHistory`，保存变更前后快照、操作者与原因；实质性变更、替换与撤销必须执行依赖影响分析。影响涉及正式计划时只生成计划调整提议，**只有用户确认后才创建新的正式计划版本**，不得静默修改当前有效计划（Spec 8.1.3）。
+- **依赖变化→计划调整提议（D-M1-04 A 类，2026-12-18 已实现并通过验收，T124/T125）**：依赖实际变化（创建 active、实质修改 active→pending、端点替换、撤销、pending 确认生效）在同一事务内分析受影响知识点/学习顺序/当前 active 计划；存在受影响 active 计划时生成 pending `AdaptationProposal`，返回真实 `affectedPlanVersionRefs` 与 `planProposalRef`，复用既有 `proposed_plan_snapshot`/`diff_snapshot`/`reason_snapshot`/`basis_snapshot`（`triggerSource=dependency_change`），不新增字段/表/受控值；**不修改 active 计划版本与 TodoList**，同一 active 版本仅保留一个 pending dependency_change 提议并在后续依赖变化时刷新，拒绝/暂缓保持原计划，接受才经既有流程创建新版本，失败整体回滚。证据：`DependencyPlanProposalApiTest`、E2E 依赖撤销提议；`M1-final-backend-tests.log`（139/139）、`T032-e2e-run.log`。本版仍不发明优先级、权重、掌握度或自适应规划算法，不得自动修改 active 计划或 TodoList。
+- **今日学习记录驱动的自动重排提议归属（D-M1-04 B 类，方案 B1）**：M1 保留已实现的基础/显式或按需计划调整提议能力（创建 pending 提议、接受、拒绝、暂缓、手动调整保护，用户确认后才生成正式计划版本）；基于今日学习记录或任务完成情况自动判断并触发重排提议、触发时机/去重/幂等及自适应规划能力归入 M3（T040/T041）。AC-21 业务规则仍以 `spec.md` 为准，完整自动触发验收完成前不得将 AC-21 标记为全部完成。
 - **L3 待确认关系的重新确认**：实质性变更或替换产生的「待确认」关系，通过依赖确认接口（confirm/reject）处理，与 L0/L1/L2 候选共用同一入口与同一事务；确认后置「已生效」，拒绝后保留 `rejected` 历史且不自动恢复被替换/撤销的原关系；两类操作都必须记录 actor、reason、时间与前后快照。
 - **撤销的事务执行顺序（Q-06 已裁决：`ON DELETE SET NULL`，2026-12-14）**：撤销在**同一事务**内完成——① 校验当前 `KnowledgeDependency` 存在且状态符合撤销要求；② 追加 `revoked` 历史（`before_snapshot` + 两端 `prerequisite_public_id` / `dependent_public_id` + `decision_reason` + `actor` + `occurred_at`）；③ **删除当前 `KnowledgeDependency` 行**；④ 由外键 `ON DELETE SET NULL` **自动**将相关 `DependencyHistory.dependency_id` 置为 NULL；⑤ 提交。
   - **应用层不得**额外执行 `UPDATE DependencyHistory SET dependency_id = NULL`：若应用层代为置空，将无法验证数据库外键本身是否生效，且掩盖外键失效。
   - **失败整体回滚**：不得只写历史不删除当前关系，也不得只删除当前关系不保留历史；`rebuild` 须另起事务，唯一约束因旧行退出而释放。
-  - **持久化保证的三项前提**：`db-design.md` 4.10/15.1 已落文（已完成）→ DDL 按定义落地（DDL-02）→ MySQL 8.0.43 实测（DDL-03）与撤销依赖集成测试（TST-03）。**后三项未完成前，不得声称「已在生产环境验证该外键行为」**；已落文的是设计规则，不是实测结论。
+  - **持久化保证的三项前提（2026-12-18 已全部满足）**：`db-design.md` 4.10/15.1 已落文 → DDL 按定义落地（DDL-02，T111 V2 迁移与字段字典例外清单）→ MySQL 8.0.43 实测（DDL-03，T112）与撤销依赖集成测试（TST-03 的 Q-06 子项，T113 六项断言）。**M1 范围已验证该外键行为并留存证据**（`M1-final-backend-tests.log` 139/139）；注意 TST-03 整体仍含 M5 的连接池/并发/锁等待压测（T061），不得据此宣称 TST-03 全部完成，也不得声称已完成生产部署验证。
 - **禁止静默覆盖**：系统重新识别、重新分析或旧候选结果不得覆盖 L3 边。与既有 L3 边冲突的识别结果只能作为新候选提交，并在接口与界面上显式标注「与用户既有裁决冲突」，等待用户裁决；用户拒绝的候选保留 `rejected` 历史，不自动重新生效。
 - **后续判定依据**：依赖判定、前置资格判断、学习顺序与计划生成/调整一律读取当前 `KnowledgeDependency` 状态，仅「已生效」边参与；用户编辑结果是其唯一依据，旧候选快照不得回写或回退该结果。
 - 只有已生效硬依赖约束学习顺序；待确认依赖永不参与强制排序、前置判断或解锁。
@@ -596,7 +606,7 @@ frontend/src/
 
 **未知结果调用的人工核查接口语义（Q-04 已裁决流程，Spec 8.12.3.1）**
 
-- **仅 Owner 可用**：非 Owner 返回 403（不是 401）；仅 Owner 角色可访问待核查列表与核查写接口。
+- **仅 Owner 可用（ISS-07 O-3 决定，2026-12-18）**：未认证返回 401；权限判定基于已认证会话与当前唯一 Owner 账户的有效身份关联（如 `AuthenticatedSession.ownerId()` 与当前唯一 Owner 账户匹配），**不得继续将 `username == "owner"` 作为唯一权限依据**；会话 Owner 身份与当前唯一 Owner 账户不匹配或非法身份返回 403（不是 401），且不返回/不查询调用详情。Owner 初始化使用其他合法用户名时也必须可正常访问；不新增多用户系统、RBAC、数据库表或字段。
 - **结论四选一**（服务端按 spec 8.12.3.1 落库，不接受其他取值）：
   - `A`：需 `actualTokens` 必填 → `status` = 成功、`usage_truth_status = actual`、写/更新 `AIUsageRecord`、幂等 `settle`；
   - `B`：`status` = 失败、`usage_truth_status` 不变或 `unavailable`、**不写用量记录**、幂等 `release`；
@@ -615,7 +625,7 @@ frontend/src/
 | `AITaskTraceDTO` | `taskId`、`taskType`、`purposeCode`、`businessObjectRef`、`status`、`invocations[]`（`requestId`、`retryOfRequestId`、`status`、`failureCategory`、`usageTruthStatus`） | 业务任务与调用记录分离；重试链通过 `retryOfRequestId` 展示；不返回幂等键原文，不以幂等键充当调用标识 |
 | `TaskRetryRequestDTO` | `reason`（必填）、`confirmation` | 不携带幂等键、不携带调用标识；服务端复用原业务任务、沿用原业务幂等键并新建 `AIInvocation`（新 `request_id` + `retry_of_request_id`）；不得因幂等键重复而拒绝合法重试；任务状态不可重试或已有进行中调用时返回 409 |
 | `PendingVerificationQueryDTO` | `cursor`、`modelConfigId?`、`purpose?`、`status?` | 仅 Owner；结果由 `usage_truth_status = pending_verification` 条件查询生成，不引入新实体；不返回 API Key、完整认证头、完整提示词或学习资料正文 |
-| `InvocationVerificationRequestDTO` | `outcome`（A/B/C/D，必填）、`actualTokens?`（仅 A 必填）、`evidenceRef`（必填）、`reason`（必填）、`confirmation` | 仅 Owner（否则 403）；`outcome` 不接受其他取值；`actualTokens` 与 `outcome ≠ A` 同时出现即 422；不得携带可覆盖 `requestId` 或状态的字段；不提供重发副作用 |
+| `InvocationVerificationRequestDTO` | `outcome`（A/B/C/D，必填）、`actualTokens?`（仅 A 必填）、`evidenceRef`（必填）、`reason`（必填）、`confirmation` | 仅 Owner（未认证 401；会话 Owner 身份与唯一 Owner 账户不匹配/非法身份 403，不依赖固定用户名）；`outcome` 不接受其他取值；`actualTokens` 与 `outcome ≠ A` 同时出现即 422；不得携带可覆盖 `requestId` 或状态的字段；不提供重发副作用 |
 | `InvocationVerificationResultDTO` | `requestId`、`status`、`usageTruthStatus`、`ledgerEvents[]`（`eventType`、`tokens`、`occurredAt`）、`auditEventRef`、`usageRecordRef?`、`idempotentReplay` | 重复核查返回既有结果并置 `idempotentReplay = true`；不得在响应中返回密钥或原始资料 |
 | `DependencyCandidateDTO` | `dependencyId`、`prerequisite`、`dependent`、`sourceLayer`（只读，后端写入 L0/L1/L2/L3）、`kind`、`confidence`、`rationale`、`evidence`、`status`、`confirmedAt`、`historyRef` | status 只映射待确认/已生效；候选不参与计划强约束；`sourceLayer` 不接受客户端提交；L3 边不得被候选覆盖 |
 | `DependencyEditRequestDTO` | 创建：`prerequisitePointId`、`dependentPointId`、`kind`、`rationale`（必填）、`evidence?`、`reason`（必填） | 无 `sourceLayer` 字段，后端固定写 L3；校验失败整笔拒绝，不降级为待确认；不用于修订既有边；命中场景 B（共享一端点）或场景 C（两端相同且方向一致）时为「待确认」；C 类须返回 `pendingReason` 与 `matchedRevokedHistoryRef`（Q-01 已裁决，见 2.3.2 与 7.5） |
@@ -625,7 +635,7 @@ frontend/src/
 | `MasteryProfileDTO` | `masteryValue?`、`assessmentStatus`、`confidenceValue?`、`confidenceStatus`、`knowledgeVersion`、`evidenceCoverage`、`latestAssessmentAt` | 无证据时 mastery 为空且状态待评估，不输出伪 0 |
 | `PlanProposalDTO` | `proposalId`、`currentPlanVersion`、`proposedSnapshot`、`diff`、`reasons`、`basis`、`status` | 不直接返回并应用正式计划；确认后新建版本 |
 | `LearningTaskDTO` | `taskId`、`knowledgePoint`、`planVersion`、`date`、`allocatedMinutes`、`estimatedMinutesSnapshot`、`primaryMode`、`taskStatus`、`executionMarker` | 六态与执行标记分离；主模式为任务意图标签（非知识点永久属性）；建议原因/依据见任务 mode-explanation（不默认新增 DB 字段） |
-| `ReuploadCreateResponse`（AC-25） | `reuploadId`、`analysisTaskRef`、`matchStatus`（`matched`/`ambiguous`/`unmatched`）、`matchedEntryRef?`、`candidateEntries[]`、`requiresTargetSelection`、`sourceFileRef?` | 导出文件仅为普通上传输入，不构成回写通道；匹配不确定必须由用户选择目标，不得静默覆盖；匹配算法/持久化关联细节待实现前设计确认，本 DTO 不规定算法参数 |
+| `ReuploadCreateResponse`（AC-25） | `reuploadId`、`analysisTaskRef`、`matchStatus`（`matched`/`ambiguous`/`unmatched`）、`matchedEntryRef?`、`candidateEntries[]`、`requiresTargetSelection`、`sourceFileRef?` | 导出文件仅为普通上传输入，不构成回写通道；匹配不确定必须由用户选择目标，不得静默覆盖；匹配算法/持久化关联设计已按 D-M1-01 落文 4.6.6 并实现（T116/T117） |
 | `ReuploadTargetRequestDTO`（AC-25） | `targetEntryId`（必填）、`reason`（按留痕要求） | 仅在 `matchStatus` 为 `ambiguous`/`unmatched` 或用户主动指定时使用；不得借此绕过依赖确认/计划确认 |
 | `ReuploadResultDTO`（AC-25） | `reuploadId`、`analysisTaskRef`、更新条目/知识点引用、新 KnowledgeVersion 引用、受影响依赖重分析摘要、旧评估保留/失效说明、`planProposalRef?` | 实质知识变化不沿用旧掌握度、旧评估保留；新增依赖仍须用户确认；学习计划只产生调整提议，不自动更新正式计划 |
 | `SourceLinkDTO`（AC-200） | `linkId`、`knowledgePointRef`、`sourceRef`、`locatorType`、`locatorValue`、`locationCompleteness`、`verificationStatus?`、`sourceSnapshot`、`linkedAt` | 定位覆盖页码/章节/段落；定位不可用须如实表达不完整，不得伪造；`verification_status` 值域/与知识点整体状态关系待设计确认 |
@@ -646,7 +656,7 @@ frontend/src/
 | 错误反馈 | 4xx/5xx、业务冲突、任务失败有用户级提示 | 全局错误提示 + 页面内可恢复状态；任务状态提供重试/取消（按规则允许） |
 | 契约同步 | 路由/DTO 变更同步更新前端 Service | CI 契约差异检查 + PR 检查清单 |
 | 依赖替换与确认 | 前端不得用「撤销 + 新建」模拟替换；确认入口唯一（`/{id}/decision`） | 契约测试：PATCH 含端点字段返回 422；`replace` 后新边为 pending；decision 仅对 pending 生效；两步绕过命中场景 B / C 均为 pending，且 C 类须回指 `matchedRevokedHistoryRef` |
-| 未知结果核查 | 前端不自行判定成功；不提供「跳过核查」入口；不展示秘密与正文 | 契约测试：非 Owner 得 403；`outcome` 非法值 422；`A` 缺 `actualTokens` 422；重复核查返回 `idempotentReplay` 且账本事件数不变 |
+| 未知结果核查 | 前端不自行判定成功；不提供「跳过核查」入口；不展示秘密与正文 | 契约测试：未认证 401；会话 Owner 身份与唯一 Owner 账户不匹配/非法身份 403；默认用户名与非默认合法用户名初始化的唯一 Owner 均可访问；`outcome` 非法值 422；`A` 缺 `actualTokens` 422；重复核查返回 `idempotentReplay` 且账本事件数不变 |
 | 任务重试 | 前端不生成幂等键、不伪造调用记录；重试后展示新调用与重试链 | 契约测试：重试响应含新 `requestId` 与 `retryOfRequestId`；重复提交返回既有任务标识 |
 | 未保存状态 | 请求未成功时不得显示已保存 | 表单保留未提交内容并显示失败；重试写操作携带幂等键 |
 | 密钥保护 | 浏览器不得持有模型 API Key/TOTP 秘钥明文 | 网络响应检查、浏览器存储扫描、日志脱敏测试 |
@@ -661,7 +671,7 @@ frontend/src/
 - `413`：文件/请求体超限；`415`：文件类型不支持；`422`：结构校验失败或业务前置条件不满足，含缺少非空 `reason`、端点字段出现在修订请求中、替换检测无法判定的情形。
 - `429`：登录/上传/模型调用限流或配额不足（响应中不泄露敏感配额细节）。
 - `500`：未预期应用故障；`502/503/504`：外部服务错误、暂不可用或超时。
-- **人工核查相关（Q-04）**：非 Owner 调用核查或待核查列表 → `403`；调用不存在或 `requestId` 不匹配 → `404`；调用不处于待核查状态（已终态且结论冲突）→ `409`；`outcome` 非 A/B/C/D、缺 `evidenceRef` / `reason`、`outcome ≠ A` 却携带 `actualTokens`、`A` 缺 `actualTokens` → `422`；重复核查且目标状态已存在 → `200` + `idempotentReplay = true`（不重复记账）。
+- **人工核查相关（Q-04）**：未认证调用核查或待核查列表 → `401`；会话 Owner 身份与当前唯一 Owner 账户不匹配、或非法 Owner 身份 → `403`（不泄露调用详情；Owner 判定不依赖固定用户名）；调用不存在或 `requestId` 不匹配 → `404`；调用不处于待核查状态（已终态且结论冲突）→ `409`；`outcome` 非 A/B/C/D、缺 `evidenceRef` / `reason`、`outcome ≠ A` 却携带 `actualTokens`、`A` 缺 `actualTokens`、非 C 携带 `executionOutcome`、C 的 `executionOutcome` 非 `succeeded`/`failed` → `422`；同 `outcome` 且同 `executionOutcome` 重复核查 → `200` + `idempotentReplay = true`（不重复记账）；同 `outcome` 但 C 执行结果证据不同或其他异结论 → `409`。
 - 可预期业务失败用明确错误码/结果；系统故障统一异常处理并记录 traceId；不吞异常、不把失败伪装成成功。
 
 ---
@@ -679,8 +689,8 @@ frontend/src/
 
 - **边界**：导出文件为快照，不构成回写通道（BI-09）；外部修改只能通过重新上传进入系统，不提供导出回写接口。
 - **接口/流程**：① `POST /api/v1/material/reuploads` 接收重新上传文件，经既有上传校验/持久化/分析链路，优先匹配并更新原条目；返回 `matchStatus`（`matched`/`ambiguous`/`unmatched`）、候选条目；② 匹配不确定时由用户经 `POST /api/v1/material/reuploads/{reuploadId}/target` 选择目标条目；③ 更新后重新分析受影响知识点和依赖：新建 `KnowledgeVersion`（历史版本永久保留，不覆盖旧版本），新增依赖仍须用户确认；④ 实质知识变化不得沿用旧掌握度，旧评估保留并标记适用性；⑤ 学习计划只提出受影响范围调整建议，用户确认后才更新正式计划；⑥ 失败场景：匹配不确定暂停更新等待选择、分析失败保留任务/失败记录且不覆盖既有知识、导出文件本身修改不自动生效。
-- **设计细节保留**：匹配算法（文件名/内容/相似度等）与持久化关联细节现有资料不足以唯一确定，**本 Plan 不规定具体算法参数或新数据库字段**；实现前须完成设计确认，优先复用现有 `OriginalFile`、`AnalysisTask`、`ParsingArtifact`、`KnowledgeEntry`、`KnowledgePoint`、`KnowledgeVersion`、`KnowledgeSourceLink`、`KnowledgeDependency`、`DependencyHistory` 等实体（不默认新增字段）。
-- **任务/门禁**：T116（测试先行）+ T117（实现），不并入 T019/T025/T045/T046；直接证据纳入 M1→M2 门禁。
+- **设计细节（2026-12-18 D-M1-01 落文，已落实）**：匹配优先级为 ① 用户显式 `targetEntryId`；② 导出文件内嵌 `条目标识`（`KnowledgeReference` 导出锚点）；③ `sourceFileId` 经 `KnowledgeEntry.source_analysis_task_id` → `AnalysisTask.original_file_id` 的可靠来源关联；④ 候选列表（保守阈值 0.92，基于既有 `TextFeatureExtractor` 字符二元组余弦；候选按标题线索/相似度降序/entryRef 升序确定性排序，最多 5 条）。**不将聚类阈值 0.82 当作重上传阈值，不因文件名相同直接覆盖**；匹配不确定或未匹配时必须由用户选择目标。持久化复用 `AnalysisTask.public_id` 作为 `reuploadId` 与 `AnalysisTask.idempotency_key`（`reupload:` 前缀），匹配/目标绑定/候选/选择原因追加到 `analysis_task_history.detail`（append-only，任务行 `FOR UPDATE` 锁保护，目标条目校验可用性，不改写历史），不新增表/列/JSON 临时结构。实质知识变化更新既有条目并追加新 `KnowledgeVersion`（旧版本保留）、追加 `KnowledgeSourceLink`、旧评估记录保留且不复制到新版本；新抽取依赖仍为 pending；受影响 active 计划仅在 `AdaptationProposal` 生成 pending 依赖影响提议，不修改 active 计划/TodoList；失败（模型超时/无法判定/目标全部归档废弃/目标冲突 409/同目标选择幂等 200）显式记录且不覆盖既有知识。
+- **任务/门禁**：T116（测试先行）+ T117（实现）已完成（2026-12-18）；不并入 T019/T025/T045/T046；直接证据纳入 M1→M2 门禁（见 `tasks.md` 与 `M1-final-backend-tests.log`）。
 
 **4.6.3 AC-49 学习模式与建议原因展示（D-11 批准）**
 
@@ -694,6 +704,14 @@ frontend/src/
 - **API/流程**：`GET /api/v1/knowledge/points/{id}/sources` 查看多来源/定位；`POST /api/v1/knowledge/points/{id}/sources` 手动关联/标记来源；`POST /api/v1/knowledge/source-links/{linkId}/review` 记录核实/复核请求（具体 action 值待两字段值域确认后补充，不编造）。
 - **两层核实字段**：`KnowledgePoint.source_verification_status` 表达知识点整体来源核实情况；`KnowledgeSourceLink.verification_status`（若保留）表达单条来源关联自身核实情况；二者不得互相覆盖。以下 5 项待正式设计确认：① 两字段是否都保留；② 单条与整体关系；③ 多来源不一致时整体表达；④ 是否需聚合规则及由应用服务/数据库/人工裁决负责；⑤ 人工核查、来源新增、删除、失效时一致性与审计。**不编造具体状态值、聚合优先级或同步算法**；首批 DDL 先以无 CHECK 的 `VARCHAR(32)` 建列、不阻塞 M0 建表，值域与聚合规则留待 M4（`T121` 开工前）确认。
 - **任务/门禁**：T120（测试先行）+ T121（实现），不并入 T045/T046；T121 开工前须完成上述设计确认；直接证据纳入 M4→M5 门禁。
+
+**4.6.6 M1 收尾设计裁定（2026-12-18，D-M1-01 / D-M1-02 / D-M1-04 A 类 / D-M1-05 / D-M1-06）**
+
+- **D-M1-02（AC-04 重复上传三选项）**：分析成功后、知识正式入库前执行重复检测（精确条目标题优先；标题相似度≥0.92 且内容相似度≥0.92 才作为相似重复候选；不将聚类阈值 0.82 直接作为重复阈值；模糊匹配仅作候选不自动修改知识）。命中重复时任务进入 `部分完成` + `duplicate_decision_pending`，候选/产物引用追加到 `analysis_task_history.detail`，**用户选择前不创建或修改任何 `KnowledgeEntry`/`KnowledgePoint`/`KnowledgeVersion`/依赖**。裁决接口 `POST /api/v1/material/tasks/{taskId}/duplicate-decision`：`decision=merge`（必须指定目标条目，复用 `ExtractionIngestion.merge` 追加版本/来源/待确认依赖）/`new`（正常入库为新条目）/`cancel`（任务取消，无知识变更）；同裁决幂等重放 `idempotentReplay=true`，不同裁决 409；任务行 `FOR UPDATE` 保护并发裁决；目标条目全部知识点归档/废弃返回 409。
+- **D-M1-04 A 类（依赖变化→计划调整提议）**：依赖创建（active）、实质修改（active→pending）、端点替换、撤销、pending 确认生效等实际影响依赖关系的操作，在**同一事务**内由 `PlanningService.createDependencyImpactProposal` 分析受影响知识点、学习顺序与当前 active 计划；若 active 计划包含受影响知识点则生成 pending `AdaptationProposal` 并返回真实 `affectedPlanVersionRefs` 与 `planProposalRef`；复用既有 `AdaptationProposal` 表及 `proposed_plan_snapshot`/`diff_snapshot`/`reason_snapshot`/`basis_snapshot`（`triggerSource=dependency_change`），不新增字段/表/受控值；仅生成 pending 提议，不修改 active 计划版本与 TodoList；同一 active 版本仅保留一个 pending dependency_change 提议，后续依赖变化刷新该提议（幂等/共存规则）；`lockActivePlan` 与依赖事务锁顺序一致，失败整体回滚。拒绝/暂缓保持原计划，接受仅经既有计划接受流程创建新版本。
+- **D-M1-05（Q-04 C-2 受控执行结果证据）**：`outcome=C` 请求可携带可选 `executionOutcome ∈ {succeeded, failed}`；仅 C 允许（其他结论携带 422）；提供时按证据更新 `AIInvocation.status` 与 `completed_at`，未提供时保持原执行状态；`usage_truth_status=unavailable`；不伪造 Token/费用、不写 `AIUsageRecord`、不 settle/release、不因核查改变 `AITask.status`；审计 `result_status` 取 `executionOutcome`（未提供时为动作成功），`after_summary` 记录 `executionOutcome`/`statusAfter`；同 C 但 `executionOutcome` 不同返回 409（防止改写既有核查结果）。
+- **D-M1-06（T109 并发核查验证）**：新增 `InvocationVerificationConcurrencyTest` 使用真实 MySQL 8.0.43、Spring 事务代理、独立线程事务（测试方法不加 `@Transactional`）、`ExecutorService`/`CountDownLatch` 与超时收集；覆盖同结论并发（一个真实执行其余幂等重放、审计 1 条、用量/账本每个策略仅结算 1 次）、异结论并发（仅一个成功另一个 409、账本/用量与胜者一致、审计 1 条）、D 同结论与 C/D 并发（无用量/账本写入、审计 1 条）。核查前将 `findLatestAuditEvent` 改为锁定读（`FOR UPDATE`），修复 REPEATABLE READ 下并发重放漏读审计导致的重复审计缺陷。
+- **AC-172～177 基础生命周期（D-M1-03 方案 1 落实）**：新增 `POST /api/v1/knowledge/points/{id}/lifecycle/{confirm|archive|deprecate|restore}`、`GET .../lifecycle-history`、`GET /api/v1/knowledge/dependency-reviews`、`POST .../dependency-reviews/{id}/decision`；`confirm` 允许 待整理/待确认→有效（用户确认）；archive/deprecate 仅允许 有效→已归档/已废弃；restore 仅允许 已归档/已废弃→有效且必须提供 `reviewNote` + `confirmed=true`；归档/废弃写入 `AuditEvent`（复用既有 action_type `archive`/`update`/`restore`/`confirm`，不改受控词表）并保留全部版本/评估/学习记录；存在下游 active 依赖时为受影响依赖点写入 `dependency_review`（`status=pending`，`dependency_id` 可空，结构化 `dependencyRef` 存于 `impact_snapshot`，避免后续撤销依赖破坏复核历史）并置 `knowledge_point.dependency_review_status='pending'`；复核 resolve/dismiss 后按剩余 pending 更新为 `pending`/`resolved`/`dismissed`（与 `DependencyReview.status` 语义一致，未新增受控值）；新计划过滤已归档/已废弃与 `dependency_review_status='pending'` 知识点，不静默解除/转移依赖、不虚构替代关系。
 
 **4.6.5 字段状态边界补充（D-02～D-07 批准；2026-12-16 词表补全）**
 
@@ -709,6 +727,7 @@ frontend/src/
 ### 5.1 认证、会话与访问边界
 
 - Owner 账户只能由部署初始化创建；密码使用 Argon2id 或经安全评审认可的专用密码哈希算法，不存明文。
+- **单一 Owner 身份判定（ISS-07 O-3，2026-12-18）**：Owner 专属操作的权限校验基于已认证会话与当前唯一 Owner 账户的有效身份关联（例如 `AuthenticatedSession.ownerId()` 与唯一 Owner 账户一致），不依赖固定用户名字符串 `owner`；初始化使用其他合法用户名不得导致合法 Owner 被拒绝。审计主体（actor）记录实际认证会话的 Owner 用户名或稳定身份标识，不得无条件写死为 `"owner"`；不新增多用户系统/RBAC/数据库表或字段。
 - Session Cookie 使用 HttpOnly、Secure（HTTPS 场景）、SameSite；会话 ID 登录成功后轮换；支持主动退出、过期、空闲超时与登录限速。
 - 公网/跨不可信网络访问必须密码 + TOTP；本机和局域网也必须密码认证。
 - 首期部署默认不监听公网所有网卡；公网访问必须显式配置 TLS、认证、会话安全和访问频率限制。
@@ -820,7 +839,7 @@ frontend/src/
 
 **人工核查事务边界（Q-04 已裁决，2026-12-14）**
 
-- **前置**：Owner 身份校验（非 Owner 403）→ 校验调用存在且 `usage_truth_status = pending_verification`（或结论允许的等价条件）→ 校验 `outcome` 与 `actualTokens` 组合合法 → 进入事务。
+- **前置**：Owner 身份校验（基于已认证会话与当前唯一 Owner 账户的身份关联判定，不依赖固定用户名；未认证 401，会话 Owner 身份与唯一 Owner 账户不匹配或非法身份 403）→ 校验调用存在且 `usage_truth_status = pending_verification`（或结论允许的等价条件）→ 校验 `outcome` 与 `actualTokens` 组合合法 → 进入事务。
 - **事务内**（单事务，失败整体回滚）：
   1. 以 `(requestId, outcome)` 派生账本幂等键查询既有事件；已存在则**不重复写入**，直接返回 `idempotentReplay = true`；
   2. 按结论更新 `AIInvocation.status` 与 `usage_truth_status`；
@@ -828,7 +847,7 @@ frontend/src/
      `B`：幂等 `release`，不写用量记录；
      `C`：不释放、不改用量记录，等待证据后 `adjust`；
      `D`：不改状态、不释放、不重发；
-  4. 写 `AuditEvent`（`object_type = AIInvocation`、`before/after_summary` 记录 `status` 与 `usage_truth_status`、结论、`evidenceRef`、`reason`、账本结果、`operation_id` 关联本次账本事件）；
+  4. 写 `AuditEvent`（`object_type = AIInvocation`、`actor` 记录实际认证会话的 Owner 用户名或稳定身份标识（不得无条件写死为 `"owner"`）、`before/after_summary` 记录 `status` 与 `usage_truth_status`、结论、`evidenceRef`、`reason`、账本结果、`operation_id` 关联本次账本事件）；
   5. 提交。
 - **禁止**：不得在核查事务内发起外部模型请求；不得自动重发原调用；不得仅因核查完成就释放 C 类预留；不得写入伪造用量；不得把 `pending_verification` 写进 `status`。
 - **对账**：核查后仍无法确定（D）时保留待核查事项与告警；后续如出现可核验账单，允许追加 `adjust` 收敛，但**不得回退已终态的核查结论**，只能追加新事件。
@@ -1011,7 +1030,7 @@ frontend/src/
 | AC 编号 | 主要业务域 | 测试责任/验收重点 |
 |---|---|---|
 | AC-01～AC-14 | 资料中心、知识库、缓冲区、聚类、分支 | 上传成功/失败、重复裁决、缓冲区隔离、聚类确定性、用户确认与自动建分支条件、Markdown/图谱/导出快照 |
-| AC-15～AC-27 | 学习计划、依赖、任务记录 | 计划生成、待确认/已生效依赖、已生效边实质变更退回待确认、端点替换与两步绕过检测、L3 用户编辑最终裁决（AC-23）与置信度/依据展示（AC-24）、手动调整保护、冲突裁决、任务完成与掌握度分离 |
+| AC-15～AC-27 | 学习计划、依赖、任务记录 | 计划生成、待确认/已生效依赖、已生效边实质变更退回待确认、端点替换与两步绕过检测、L3 用户编辑最终裁决（AC-23）与置信度/依据展示（AC-24）、手动调整保护、冲突裁决、任务完成与掌握度分离；**AC-21 区分阶段：M1 仅基础/显式提议流程，M3 承接基于今日学习记录的自动触发，完整验收在 M3** |
 | AC-28～AC-46 | 知识评估、掌握度、可信度、版本 | 测试证据、缺失维度、可信度状态、历史评估、70%阈值展示、当前知识版本适用性 |
 | AC-47～AC-52 | 依赖图谱、学习模式、错题 | 图谱只读、影响分析、模式不绕过依赖、错题和错因留痕 |
 | AC-53～AC-71 | 学习分析、质量治理、耗时、审计、备份恢复 | 指标周期与口径、报告快照、质量问题用户裁决、耗时更正、审计不可变、恢复前保护和完整性校验 |
@@ -1020,7 +1039,7 @@ frontend/src/
 | AC-124～AC-157 | AI 调用追踪、性能、来源/依赖与聚类追溯 | AITask/AIInvocation 分离（业务幂等键 ≠ 调用 request_id）、重试 `retry_of_request_id` 追溯、请求关联、分阶段耗时、指标真实性、聚类版本/参数/输入/成员追溯 |
 | AC-158～AC-164 | 知识 JSON 导入 | 语法/结构/关联校验、预览确认、进入缓冲区、逐条失败、无重复 AI 分析、不自动覆盖 |
 | AC-165～AC-171 | 双完成率统计 | 原始/有效任务分母分子、执行标记、取消/跳过、延期/逾期、零有效任务和历史不可改写 |
-| AC-172～AC-177 | 生命周期与依赖复核 | 归档/废弃不进入新计划、恢复需审核、下游依赖待复核与局部阻塞 |
+| AC-172～AC-177 | 生命周期与依赖复核（M1 基础生命周期主要责任） | 归档/废弃不进入新计划、恢复需审核、下游依赖待复核与局部阻塞；历史记录不得自动删除；不得静默解除/转移/虚构替代关系。**M1 负责基础生命周期治理（T122/T123），M4 仅复用并回归，不重复承担主要实施责任** |
 | AC-178～AC-184 | 证据有效期与复核 | 未定期限状态、禁止推断永久有效/过期、复核触发与历史保留 |
 | AC-185～AC-192 | 认证与会话 | 未认证拒绝、Owner 初始化、TOTP、公网安全、本机/局域网认证、密码保护、限速、恢复机制 |
 | AC-193～AC-199 | 导航与工作台 | 六业务入口+独立配置入口、首页聚合、TodoList 归属、工作台不重复维护业务数据 |
@@ -1061,10 +1080,10 @@ frontend/src/
 | 里程碑 | 目标与范围 | 主要交付 | 通过条件 |
 |---|---|---|---|
 | M0 架构与 DDL 准备 | 完成技术栈锁定、工程骨架、DDL-01～05、迁移策略与 MySQL 能力核验 | 工程仓库骨架、CI、API 错误/日志基线、DDL 脚本评审、字段词表/UUID规范 | DDL-01～05 全部有证据；关键 MySQL 约束实测通过；Spec/DB 冲突为零或已登记阻塞 |
-| M1 知识管理基础闭环（Spec 阶段一核心） | Owner 登录；资料中心 PNG/MD 上传、异步解析（任务状态跟踪、失败记录、幂等重试、已完成步骤识别、部分完成状态展示；**依据 REQ-01、REQ-02、REQ-90～REQ-92、REQ-100、REQ-101、REQ-111**）；**AITask/AIInvocation 基础调用追踪（业务幂等去重、实际调用记录、失败分类、`retry_of_request_id` 追溯）**；知识条目/知识点/缓冲区；确定性聚类与分支提议；知识维护/来源/依赖（含 L3 用户编辑与重新确认）；工作台基础；基础计划与每日 Todo | 可运行 Web 应用；资料→分析任务→模型调用→缓冲区/知识条目→用户治理→基础计划/任务端到端流程；分析任务状态、失败/重试/部分完成与调用链可见 | AC-01～26、AC-42～44、AC-47～48、AC-51～52、AC-72～85、AC-105（AnalysisTask 与 AITask/AIInvocation 基础链路）、AC-125～126、AC-129（配额时区基础）、AC-131～134、AC-149～157、AC-165～177、AC-185～199、AC-201、AC-220～224 对应首期范围测试通过；缓冲区/依赖/计划硬约束无违规 |
+| M1 知识管理基础闭环（Spec 阶段一核心） | Owner 登录；资料中心 PNG/MD 上传、异步解析（任务状态跟踪、失败记录、幂等重试、已完成步骤识别、部分完成状态展示；**依据 REQ-01、REQ-02、REQ-90～REQ-92、REQ-100、REQ-101、REQ-111**）；**AITask/AIInvocation 基础调用追踪（业务幂等去重、实际调用记录、失败分类、`retry_of_request_id` 追溯）**；知识条目/知识点/缓冲区；确定性聚类与分支提议；知识维护/来源/依赖（含 L3 用户编辑与重新确认）；**知识生命周期基础治理（AC-172～177：归档/废弃、审核恢复、依赖待复核，D-M1-03 方案 1）**；工作台基础；基础计划与每日 Todo；**基础/显式计划调整提议（创建、接受、拒绝、暂缓、手动调整保护；AC-21 仅覆盖此范围，今日学习记录自动触发归 M3）** | 可运行 Web 应用；资料→分析任务→模型调用→缓冲区/知识条目→用户治理→基础计划/任务端到端流程；分析任务状态、失败/重试/部分完成与调用链可见；**基础生命周期治理、依赖待复核与基础/显式计划调整提议可验证** | AC-01～26（其中 AC-21 仅验收 M1 基础/显式提议部分，完整自动触发验收归 M3）、AC-42～44、AC-47～48、AC-51～52、AC-72～85、AC-105（AnalysisTask 与 AITask/AIInvocation 基础链路）、AC-125～126、AC-129（配额时区基础）、AC-131～134、AC-149～157、AC-165～177、AC-185～199、AC-201、AC-220～224 对应首期范围测试通过；**AC-172～177 基础生命周期与依赖复核、依赖变更触发计划调整提议（spec 8.1.3，D-M1-04 A 类）须有测试与验收证据**；缓冲区/依赖/计划硬约束无违规 |
 | M2 知识评估基础闭环（Spec 阶段二） | 用户自建题目、题目版本、测试作答、错题/错因、证据、综合掌握度、可信度状态、知识版本；模型调用扩展到评估场景并复用 M1 的任务与调用追踪 | 可运行评估中心；知识点掌握档案与历史；补充证据入口 | AC-27～35、AC-45～46、AC-64～65、AC-86、AC-178～184、AC-215～219、AC-225～227 中对应范围通过；新增模型调用场景复用 AC-105 规范并验证（基础链路已在 M1 验收）；无证据不显示 0；历史不覆盖 |
-| M3 自适应规划闭环（Spec 阶段三） | 多学习目标、优先级、预计耗时、实际耗时校准、依赖影响、计划提议、用户确认、计划版本、内容单元临时通道 | 可运行目标驱动规划；正式计划版本切换；双完成率；受限执行/阶段性完成 | AC-16～18、AC-28～41（按首期限制）、AC-45～46、AC-49～50、AC-66、AC-139～142、AC-144～148、AC-165～171、AC-203～210 对应范围通过；未经确认正式计划变更次数为 0 |
-| M4 治理、分析与数据保护增强（Spec 阶段三/四按范围） | 统计报告、六项成功指标、质量检测、操作审计、基础备份恢复、JSON 导入导出、删除墓碑、密钥管理/轮换/清理 | 报告快照、审计查询、备份恢复流程、导入导出、删除与密钥任务治理 | AC-53～71、AC-82、AC-87～124（含 AC-105 按能力矩阵验收：DataImportJob/BackupRecord/CleanupTask 完整验收，**DataExportJob 仅状态跟踪与失败原因部分验收**）、AC-127～130、AC-133、AC-135～138、AC-143、AC-158～164、AC-172～177、AC-193～202（含 AC-200 多来源追踪与定位）、AC-211～214、NFR-09～12/26/30/36/37 通过；IMP/DEP/TST/KEY/GRP 对应事项按所属阶段关闭 |
+| M3 自适应规划闭环（Spec 阶段三） | 多学习目标、优先级、预计耗时、实际耗时校准、依赖影响、计划提议（**含基于今日学习记录/任务完成情况的自动重排提议，AC-21**）、用户确认、计划版本、内容单元临时通道 | 可运行目标驱动规划；正式计划版本切换；双完成率；受限执行/阶段性完成；**今日学习记录驱动的自动重排提议（触发时机、去重/幂等、提议原因与计划变化、手动调整保护，M3 T040/T041）** | AC-16～18、**AC-21（今日学习记录自动触发与完整验收）**、AC-22、AC-28～41（按首期限制）、AC-45～46、AC-49～50、AC-66、AC-139～142、AC-144～148、AC-165～171、AC-203～210 对应范围通过；未经确认正式计划变更次数为 0 |
+| M4 治理、分析与数据保护增强（Spec 阶段三/四按范围） | 统计报告、六项成功指标、质量检测、操作审计、基础备份恢复、JSON 导入导出、**回收站/30 天恢复/彻底删除逐项确认/删除墓碑与墓碑恢复**、密钥管理/轮换/清理；**复用 M1 基础生命周期与依赖复核能力并做集成回归（不重复承担 AC-172～177 主要实施）** | 报告快照、审计查询、备份恢复流程、导入导出、删除与密钥任务治理；**AC-158～164、AC-211～214 完整数据治理，复用并回归 M1 生命周期/依赖复核能力** | AC-53～71、AC-82、AC-87～124（含 AC-105 按能力矩阵验收：DataImportJob/BackupRecord/CleanupTask 完整验收，**DataExportJob 仅状态跟踪与失败原因部分验收**）、AC-127～130、AC-133、AC-135～138、AC-143、**AC-158～164、AC-211～214**、AC-193～202（含 AC-200 多来源追踪与定位）、NFR-09～12/26/30/36/37 通过；**复用并回归 M1 基础生命周期与依赖复核（AC-172～177 不作为 M4 主要实施例收项）**；IMP/DEP/TST/KEY/GRP 对应事项按所属阶段关闭 |
 | M5 部署验证与首期验收 | 真实部署环境、安全、容量、模型性能、备份恢复、不可恢复性、六项成功指标实测 | 部署能力声明、测试报告、演练报告、首期指标报告、未达项清单 | AC-80、AC-82、AC-158～164、AC-185～192 实测复核通过，Spec 13.3/15.4 与 DB Design 19.4 中适用于上线的事项有证据；未通过项不得标记完成或对外宣称达标 |
 
 **阶段四能力边界**：AI 自动出题、增强错因、增强知识库治理、遗忘趋势/复习提醒、增强备份恢复属于后续增强；不得提前混入 M1/M2 的首期验收范围。
@@ -1147,10 +1166,10 @@ frontend/src/
 | 计划/依赖并发竞争 | 形成错误路径或双 active | DB 唯一约束、行锁、条件更新、并发集成测试；失败整体回滚 |
 | **Q-02 后果①：历史分支不可还原导致漏判场景 B** | 旧依赖原分支已迁移、当前推导为不同分支 → 替换被当作全新依赖直接 active，存在**误放行/绕过重新确认**风险 | 场景 B 误放行风险显式登记，依赖影响分析与计划提议仍执行；**场景 C（已裁决规则）只依赖端点对、不受分支还原影响**；如需彻底消除需 DB Design 增加历史分支快照（Q-02 仍为已知限制），本版不新增字段 |
 | **Q-02 后果②：当前归属相同但历史原分支不同** | 误判为场景 B → 新关系进入 pending，产生**保守误判**（多一次确认） | 属可接受代价：确认一次即生效，不削弱用户最终裁决；历史视图标注「当前推导值」，人工可纠正 |
-| **Q-04 未知结果调用的人工核查（已裁决，风险转为实施与验证风险）** | 流程已定义，但若实现走样仍会出现：预留悬挂、重复计费、状态失真、审计缺失 | 已裁决规则：不置成功、不伪造用量、不自动重发、四结论分支与幂等账本；剩余风险为——① 未实现前仍按原边界运行；② 结论 A/C 的用量真实性依赖服务商证据质量；③ 账本幂等键派生错误会导致重复记账（以集成测试覆盖） |
+| **Q-04 未知结果调用的人工核查（已裁决，M1 已实现并验证）** | 流程已实现并通过顺序/并发/权限与账本对账验证，但若后续维护引入回归仍可能：预留悬挂、重复计费、状态失真、审计缺失 | 已裁决规则：不置成功、不伪造用量、不自动重发、四结论分支与幂等账本；M1 已由 T105～T110/T126/T127 实现并通过验证（C-2、T109 真实 MySQL 并发、O-3 身份/审计、异常回滚）；残余风险：① 结论 A/C 的用量真实性依赖服务商证据质量；② 账本/审计并发与幂等键派生需持续以回归与并发测试保障；③ 生产环境与真实服务商验证仍待后续阶段 |
 | DataExportJob 缺幂等键与步骤级记录 | 重复导出任务、重复资源消耗、请求重放无法识别；AC-105 该类型只能部分验收 | 本版不扩展数据库（Plan 范围决定）：接口与界面不承诺重复识别与步骤跳过；缺口登记为已知能力边界（Q-03/Q-07），不以 DTO/缓存/日志伪造能力 |
 | **Q-01 已裁决后的残余风险** | 规则已落文，但实现若漏检或按「紧邻上一条」实现，仍会重开绕过路径 | 已裁决并要求：端点对检索 + 方向一致 + 存在性判断；以 6.2 正式用例（含中间事件、反向端点）与并发用例覆盖；`revoked` 历史完整保留以备追溯 |
-| **Q-06 已裁决后的实现与验证风险** | `ON DELETE SET NULL` 若未真正落到 DDL，或应用层擅自 `UPDATE ... SET NULL`，会出现「设计已裁决但行为未验证」或掩盖外键失效 | 已裁决为唯一路径；DDL-02/DDL-03/TST-03 三项证据未齐前不得声称已验证；评审须核对建表脚本中确有 `ON DELETE SET NULL` 且业务代码无手动置空 |
+| **Q-06 裁决后的实现与验证风险（2026-12-18 M1 已核验）** | `ON DELETE SET NULL` 若未落到 DDL 或应用层擅自 `UPDATE ... SET NULL` 会掩盖外键失效 | 已裁决为唯一路径；DDL-02/T111、DDL-03/T112、TST-03 Q-06 子项/T113 证据已齐备并通过；后续变更须重新核验建表脚本确含 `ON DELETE SET NULL` 且业务代码无手动置空；TST-03 其余连接池/并发压测（T061，M5）仍待执行 |
 | 历史审计与删除冲突 | 隐私泄露或删除不可验证 | IMP-02 字段级分类；审计保留脱敏事实，不复制正文/秘密 |
 | 指标抽样偏差 | 成功指标失真 | IMP-03 在核验前固化样本快照；报告注明 JSON 快照不具 FK 强制能力 |
 
@@ -1175,34 +1194,34 @@ frontend/src/
 
 | 编号 | 主题 | 状态 | Plan 落点 |
 |---|---|---|---|
-| Q-01 | 撤销后以相同端点重建依赖关系 | **已裁决（2026-12-14，候选 A 已选定）且已落文**：`spec.md` 8.1.2 新增 8 条规则；未实现、未验证 | 2.3.2、4.2、6.2、7.3、本节 |
-| Q-02 | `DependencyHistory` 缺少历史分支快照 | **本版不增加字段（Plan 范围决定，非业务裁决）；历史追溯局限保留** | 2.3.2、4.2、6.2、7.3、本节 |
-| Q-03 | `DataExportJob` 缺少 `idempotency_key` | **本版不增加字段（Plan 范围决定）；能力缺口如实保留** | 7.1、6.3、本节 |
-| Q-04 | 结果未知的模型调用缺少人工核查闭环 | **流程已裁决且已落文**（`spec.md` 8.12.3.1、`db-design.md` 9.4～9.6/11.1/15.3）；**待实现与验证** | 4.2、4.3、5.5.1、6.2、本节 |
-| Q-05 | 替换检测以「紧邻上一条历史」为唯一依据存在绕过路径 | **已在 Plan 层处理**（改为端点检索） | 2.3.2、4.2、6.2、本节 |
-| Q-06 | 撤销事务的外键删除行为未定义 | **已裁决（2026-12-14，候选 A：`ON DELETE SET NULL`）且已落文**（`db-design.md` 4.10/15.1/15.3）；DDL 与实测未执行 | 2.3.2、4.2、5.5、6.1、6.2、7.6、本节 |
+| Q-01 | 撤销后以相同端点重建依赖关系 | **已裁决、已落文且 M1 已实现并验证**：`spec.md` 8.1.2 规则 + T103/T104/T113；M1 验收证据见 `DependencyGovernanceApiTest`、`DependencyRevocationIntegrationTest`、`M1-final-backend-tests.log`（139/139） | 2.3.2、4.2、6.2、7.3、本节 |
+| Q-02 | `DependencyHistory` 缺少历史分支快照 | **本版不增加字段（Plan 范围决定，非业务裁决）；历史追溯局限保留（未解决）** | 2.3.2、4.2、6.2、7.3、本节 |
+| Q-03 | `DataExportJob` 缺少 `idempotency_key` | **本版不增加字段（Plan 范围决定）；能力缺口如实保留（未解决）** | 7.1、6.3、本节 |
+| Q-04 | 结果未知的模型调用缺少人工核查闭环 | **已裁决、已落文且 M1 已实现并验证**（`spec.md` 8.12.3.1、`db-design.md` 9.4～9.6/11.1/15.3）；T105～T110/T126/T127 完成 A/B/C/D、C-2 受控执行结果证据（D-M1-05）、T109 真实 MySQL 并发（D-M1-06）、ISS-07 O-3 Owner 身份与审计主体；证据 `M1-final-backend-tests.log`（139/139）、`T109-concurrency-backend-tests.log`、`T109-O3-C2-backend-tests.log` | 4.2、4.3、5.5.1、6.2、本节 |
+| Q-05 | 替换检测以「紧邻上一条历史」为唯一依据存在绕过路径 | **已在 Plan 层处理**（改为端点检索；M1 已实现并通过 T103/T104/T113 验证） | 2.3.2、4.2、6.2、本节 |
+| Q-06 | 撤销事务的外键删除行为未定义 | **已裁决（2026-12-14，候选 A：`ON DELETE SET NULL`）、已落文且 M1 已实现并验证**（`db-design.md` 4.10/15.1/15.3）；DDL-02/T111、DDL-03/T112 MySQL 8.0.43 实测与 TST-03 的 Q-06 撤销依赖集成测试/T113（6 项断言）均已完成并留存证据；TST-03 其余连接池/并发压测（T061，M5）尚未执行 | 2.3.2、4.2、5.5、6.1、6.2、7.6、本节 |
 | Q-07 | AC-105 步骤级检查点与部分完成明细的能力边界 | **已在 Plan 层按类型拆分**；`DataExportJob` 缺口如实保留 | 7.1、4.2、5.5、本节 |
 | Q-08 | 后台任务幂等能力的过度概括 | **已在 Plan 层修正** | 3.5、4.1、4.2、5.5、6.1、6.2、7.1 |
 | Q-09 | `AIInvocation.status` 与 `usage_truth_status` 混淆风险 | **已在 Plan 层拆分**（Q-04 落文时再次确认） | 5.3、5.5.1、6.2、4.3 |
 | Q-10 | 7.6 验证事项编号映射错误（PAR-06/07、TST-02、DEP-04） | **已在 Plan 层修正**（7.6 全量台账） | 7.6 |
 
-**未决与未验证事项统一说明（2026-12-14 更新）**
+**未决与未验证事项统一说明（2026-12-18 M1 正式验收后更新）**
 
-- **已裁决且已落文、但未实现/未验证**：Q-01（同端重建须重新确认）、Q-04（人工核查流程）、Q-06（外键 `ON DELETE SET NULL`）。三项**不得**表述为「已实现」「已验证」「已关闭」；实现状态看 `tasks.md`，验证状态看 7.6 与 `db-design.md` 19.4。
-- **能力缺口（Plan 范围决定，非裁决）**：Q-02（历史分支快照）、Q-03/Q-07（导出幂等与步骤级检查点）继续保留，不得表述为已解决。
-- **关闭口径**：① 裁决 → ② 权威文档落文 → ③ 实现（tasks 完成并有代码/接口证据）→ ④ 验证（7.6 / 19.4 有可核验证据）→ ⑤ 方可标记关闭。前三项已到第 ② 步，第 ③④ 步未开始或未完成。
-- 上述事项必须持续保留在未决/未验证跟踪记录中，不得因裁决落文而默认为已实现。
+- **已裁决、已落文、M1 已实现并验证（M1 范围关闭）**：Q-01（同端重建须重新确认；T103/T104/T113）、Q-04（人工核查流程；T105～T110/T126/T127，含 C-2、T109 真实 MySQL 并发与 ISS-07 O-3）、Q-06（外键 `ON DELETE SET NULL`；T111 DDL、T112 MySQL 8.0.43 实测、T113 Q-06 集成测试 6 项断言）。三项 M1 范围均已取得实现与验证证据（`M1-final-backend-tests.log` 139/139 等）；**M1 关闭不等于 M5 全部验证完成**：TST-03 的连接池/并发/锁等待压测（T061）仍属 M5，未执行。
+- **能力缺口（Plan 范围决定，非裁决，仍保留）**：Q-02（历史分支快照）、Q-03/Q-07（导出幂等与步骤级检查点）继续保留，不得表述为已解决。
+- **关闭口径**：① 裁决 → ② 权威文档落文 → ③ 实现（tasks 完成并有代码/接口证据）→ ④ 验证（7.6 / 19.4 有可核验证据）→ ⑤ 方可标记关闭。Q-01/Q-04/Q-06 已按 M1 范围完成 ①～④；生产部署/上线授权与 M5 压力/恢复演练不在 M1 关闭范围。
+- 上述事项中未关闭的能力缺口与后续阶段验证必须继续保留在未决/未验证跟踪记录中，不得因 M1 正式验收通过而误报为后续阶段已完成。
 
 **未决事项与风险跟踪（持续保留）**
 
 | 编号 | 未决或未验证内容 | 当前处理 | 关闭前置条件 |
 |---|---|---|---|
-| Q-01 | 规则已定；实现与用例未落地 | Plan 按裁决写死规则，6.2 纳入正式基线 | 实现 → 6.2 用例通过 → 证据留存 |
+| Q-01 | **已按 M1 范围关闭（2026-12-18）**；实现与用例已落地（T103/T104/T113） | Plan 按裁决写死规则，6.2 纳入正式基线；证据 `DependencyGovernanceApiTest`、`DependencyRevocationIntegrationTest`、`M1-final-backend-tests.log` | 已满足（实现 → 6.2 用例通过 → 证据留存）；后续阶段仅按新变更流程处理 |
 | Q-02 | `DependencyHistory` 无历史分支快照，历史归属不可完整还原 | 不加字段/实体/迁移；历史视图标注「当前推导值/无法还原」 | DB Design 评审是否为历史增加快照能力（含迁移与回填口径）→ 落文 → 实测 |
 | Q-03 | `DataExportJob` 无 `idempotency_key` | 不加字段；不承诺跨请求重复识别 | Spec 明确任务幂等要求 → DB Design 增字段/约束 → DDL 实测 → 用例 |
 | Q-07 | 导出任务无步骤级检查点，部分完成仅任务级 | 不加步骤表；不承诺步骤级断点续跑与明细 | 同上；并明确「部分完成明细」的展示口径 |
-| Q-04 | 结果未知调用的人工核查入口、操作、关闭条件、审计事件 | 已裁决并落文：人工核查流程、接口、DTO、事务处理与审计要求已在 Plan 对应章节（4.2、4.3、5.5.1、6.2）定义，当前待实现与验证；方案复用既有实体、字段、账本及 `AuditEvent`，不新增核查专用实体、数据库字段或业务状态；人工核查动作值纳入既有 `AuditEvent` 体系（21.4 词表固化时补入，未确认前不得自造） | 实现（接口/前端/后端/审计与账本对账/异常）→ `plan.md` 6.2 的 13 条用例通过并留存证据 |
-| Q-06 | `DependencyHistory.dependency_id` 外键删除行为（**已裁决 A：`SET NULL`**） | 已按 A 写死事务顺序 | DB Design 已落文 → DDL 落地 + MySQL 8.0.43 实测 → 撤销事务集成测试 |
+| Q-04 | **已按 M1 范围关闭（2026-12-18）**：结果未知调用的人工核查入口、操作、关闭条件、审计事件 | 已裁决并落文；T105～T110/T126/T127 已实现并被测试验证（A/B/C/D、C-2、T109 真实 MySQL 并发、ISS-07 O-3 Owner 身份与审计主体、顺序幂等/异常回滚）；复用既有实体/字段/账本/`AuditEvent`，不新增核查专用实体、字段或业务状态 | 已满足（接口/前端/后端/审计与账本对账/异常 + 6.2 用例与并发/权限证据）；证据 `M1-final-backend-tests.log` 139/139、`T109-O3-C2-backend-tests.log`、`T109-concurrency-backend-tests.log` |
+| Q-06 | `DependencyHistory.dependency_id` 外键删除行为（**已裁决 A：`SET NULL`**） | 已按 A 写死事务顺序；T111 DDL、T112 MySQL 8.0.43 实测、T113 撤销事务集成（6 项断言）均已完成并留存证据 | 已满足 M1 范围（DB Design 落文 → DDL 落地 + MySQL 8.0.43 实测 → 撤销事务集成测试）；TST-03 其余连接池/并发压测（T061，M5）仍待后续阶段 |
 
 #### Q-01 撤销后以相同端点重建（已裁决 2026-12-14：候选 A，已落文）
 
@@ -1210,7 +1229,7 @@ frontend/src/
 - **裁决**：项目所有者选定**候选 A** —— 同端点对（方向一致）存在 `revoked` 历史时，L3 新建**必须进入「待确认」**，须用户明确重新确认后才生效；原 `revoked` 记录保留。
 - **落文位置**：`spec.md` 8.1.2「撤销后以相同端点重建（2026-12-14 已裁决，候选 A）」8 条规则（含方向性要求与与既有条款关系）；`plan.md` 2.3.2 场景 C、4.2 创建接口、5.5 事务、6.2 表格。
 - **候选 B（按新建生效）已废弃**，不再作为可选方案出现；如后续需要改回，须重新裁决并修订 Spec。
-- **当前状态**：**已裁决 + 已落文，未实现、未验证**。6.2 相关用例自本版起纳入正式验收基线；实现与证据由 `tasks.md` 跟踪。
+- **当前状态（2026-12-18 更新）**：**已裁决 + 已落文，M1 已实现并通过验证（T103/T104/T113）**。6.2 相关用例通过并留存证据（`DependencyGovernanceApiTest` 六组专项、`DependencyRevocationIntegrationTest`、`M1-final-backend-tests.log` 139/139）；后续阶段变更仍须遵循本裁决与治理流程。
 
 #### Q-02 历史分支快照（本版不增加字段；追溯局限保留）
 
@@ -1252,7 +1271,7 @@ frontend/src/
   - 部分完成展示：前三类可展示明细；`BackupRecord`/`CleanupTask` 只能任务级；`DataExportJob` **仅状态，不能展示已完成/未完成步骤**。
 - **验收纪律**：`tasks.md` 必须按类型与子能力分别建立证据，不得以「AC-105 已通过」笼统替代；`DataExportJob` 的缺口登记并入 Q-03。
 
-#### Q-04 结果未知调用的 Owner 人工核查（已裁决并落文；待实现与验证）
+#### Q-04 结果未知调用的 Owner 人工核查（已裁决并落文；M1 已实现并验证）
 
 - **触发场景**：调用已发出但结果不可确认——连接中断、响应超时且无法判定服务商是否已执行、进程崩溃后恢复、返回不可解析结果。
 - **裁决**：接受补齐 **Owner 人工核查闭环**；**不允许**结果未知的调用被自动认定成功，**不允许**因不确定而盲目重试，**不允许**伪造 Token 用量或费用；优先复用既有 `AITask`、`AIInvocation`、`AIQuotaLedger`、`AIUsageRecord`、`AuditEvent`，**不新增实体、字段或任务状态**。
@@ -1261,7 +1280,8 @@ frontend/src/
   - `db-design.md` **9.4**（状态与用量真实性分离、待核查列表查询条件、A/B/C/D 落库矩阵）、**9.5**（仅真实用量可写 `actual`）、**9.6**（`reserve/settle/release/adjust` 使用边界与幂等）、**11.1**（核查写入既有 `AuditEvent`）、**15.3**（核查事务边界）；
   - `plan.md` **4.2**（两个接口 + 语义）、**4.3**（3 个 DTO）、**4.4**（契约校验）、**4.5**（403/404/409/422 与幂等重放）、**5.5.1**（五步事务）、**6.2**（13 条用例）。
 - **不新增的能力**：无核查专用表/列/状态；待核查列表由 `usage_truth_status = pending_verification` 条件查询生成；核查历史由 `AuditEvent` 追加保存。
-- **当前状态**：**已裁决 + 已落文，未实现、未验证**。`tasks.md` 需建「接口 → 前端测试 → 实现 → 审计与账本对账 → 异常与权限」链路；验收证据以 6.2 用例与 15.3 事务边界为准。
+- **Owner 身份与审计主体（2026-12-18 ISS-07 方案 O-3）**：权限校验基于已认证会话与当前唯一 Owner 账户的有效身份关联（如 `AuthenticatedSession.ownerId()`），禁止继续以 `username == "owner"` 作为唯一依据；Owner 初始化使用其他合法用户名时仍可访问。审计记录 actor 记录实际认证会话的 Owner 用户名或稳定身份标识，不再无条件写死为 `"owner"`；不新增多用户系统/RBAC/数据库表或字段。详细要求见 4.2、4.3、4.4、4.5、5.1、5.5.1。
+- **当前状态（2026-12-18 更新）**：**已裁决 + 已落文；M1 已实现并通过验证**：A/B/C/D 主体、顺序幂等、审计/账本/回滚（T105～T110）、结论 C 受控执行结果证据 C-2（D-M1-05，T107/D-M1-05）、T109 真实 MySQL 并发核查（D-M1-06，`InvocationVerificationConcurrencyTest` 3/3）与 ISS-07 O-3 Owner 身份/审计主体（T126/T127，`OwnerIdentityO3ApiTest` 3/3）均已闭环；证据 `M1-final-backend-tests.log` 139/139、`T109-O3-C2-backend-tests.log`、`T109-concurrency-backend-tests.log`。验收证据以 6.2 用例与 15.3 事务边界为准；历史批次未完成记录保留在 `tasks.md` 执行记录中，不覆盖。
 
 #### Q-05 检测绕过路径（已在 Plan 层处理）
 
@@ -1270,14 +1290,14 @@ frontend/src/
 - **不采用的方案**：不以时间窗、也不以服务端时钟推断替换关系（不可复现且可被绕过）。
 - **残余风险**：仅场景 B 受 Q-02 分支归属限制影响；场景 C（已裁决规则）的检测只依赖端点对、不受该限制影响。
 
-#### Q-06 撤销事务与外键删除行为（已裁决 2026-12-14：候选 A `ON DELETE SET NULL`，已落文）
+#### Q-06 撤销事务与外键删除行为（已裁决 2026-12-14：候选 A `ON DELETE SET NULL`，已落文；M1 已实现并验证）
 
 - **DB 事实**：`KnowledgeDependency.status` 仅 pending/active（无 revoked 态）；`UNIQUE(prerequisite_knowledge_point_id, dependent_knowledge_point_id)`；`DependencyHistory` 追加式，`dependency_id` 可空；DB Design 15.1 原规定「外键默认 `RESTRICT`/`NO ACTION`，禁止业务数据 `ON DELETE CASCADE`」。
 - **裁决**：`DependencyHistory.dependency_id → KnowledgeDependency.id` 使用 **`ON DELETE SET NULL`**；这是该外键的**明确例外**，不改变其他外键默认策略，**不允许借此引入业务数据 `ON DELETE CASCADE`**。
 - **落文位置**：`db-design.md` 4.10（可空 + 外键行为 + 应用层不得代为置空）、15.1（唯一例外汇总）、15.3（撤销事务五步）、19.4（DDL-02/DDL-03/TST-03 证据要求）；`plan.md` 2.3.2、4.2（DELETE 接口）、5.5（事务第 2 条）、6.1（Persistence 用例）、6.2（撤销与历史完整性用例）。
 - **事务顺序**（唯一路径，取消候选 A/B 分叉）：① 校验当前依赖存在且状态符合撤销要求 → ② 同事务追加 `revoked` 历史（两端 `public_id`、`before_snapshot`、`actor`、`reason`、`occurred_at`）→ ③ 删除当前 `KnowledgeDependency` 行 → ④ 外键自动将相关历史 `dependency_id` 置 NULL → ⑤ 提交。**应用层不得额外 `UPDATE ... SET NULL`**；失败整体回滚。
 - **`dependency_id` 可空的实际用途**：行删除后历史仍以两端 `public_id` 与快照独立追溯，不依赖当前行存活。
-- **当前状态**：**已裁决 + 已落文，DDL 未落地、MySQL 实测与集成测试未执行**。证据要求：DDL-02 字段字典含该例外外键 → DDL-03 在 MySQL 8.0.43 真实实例实测 → TST-03 撤销依赖集成测试 6 项断言。三项未齐不得声称该外键行为已验证。
+- **当前状态（2026-12-18 更新）**：**已裁决 + 已落文 + M1 已实现并验证**：DDL-02/T111（V2 迁移与字段字典例外清单）、DDL-03/T112（MySQL 8.0.43 真实实例实测）、TST-03 的 Q-06 撤销依赖集成测试/T113（6 项断言，含失败回滚与同端点重建）均已完成并留存证据（`docs/evidence/m0/T112-mysql-fk-behavior.md`、`docs/evidence/m1/com.trellislearn.persistence.DependencyRevocationIntegrationTest.txt`、`M1-final-backend-tests.log` 139/139）。TST-03 整体仍包含 M5 的连接池/并发/锁等待压测（T061），尚未执行，不得将 Q-06 子项完成误报为 TST-03 全部通过。
 
 #### Q-08 后台任务幂等能力的过度概括（已在 Plan 层修正）
 
@@ -1297,52 +1317,54 @@ frontend/src/
 - 修正：PAR-06 = 上传/并发/队列容量；PAR-07 = 模型性能基准与 SLA；TST-02 = 分区/归档策略；DEP-04 = 部署能力声明登记。模型能力/上下文与 Token 容量/连接与能力测试/超时策略/配额执行**独立按 Spec 追溯**（REQ-98～101、REQ-106、AC-79～AC-85、NFR-14/16/19/22/23、Spec 8.12），**不虚构 19.4 编号**。
 - 7.6 现为 19.4 全量 40 项台账（DDL 5 + IMP 4 + DEP 4 + TST 5 + PAR 8 + KEY 8 + GRP 6），逐项保留编号、关闭阶段、当前状态、验证方式与证据要求。
 
-### 7.6 未执行验证事项（DB Design 19.4 全量台账，全部保持未关闭）
+### 7.6 DB Design 19.4 全量 40 项验证台账（逐项对照；部分已关闭，后续阶段事项保留未完成）
 
-以下 40 项与 DB Design 19.4 一一对应，**本版均未实际执行**，不得标记为已通过。不得以静态文档审查代替数据库实测、以接口设计完成代替模型能力实测、以架构方案完成代替部署验证、以理论分析代替性能测试。「设计已定」≠「实测通过」。
+以下 40 项与 DB Design 19.4 一一对应，**逐项对照 DB Design 19.4、`tasks.md` 对应任务与真实证据**：DDL-01～DDL-05 已于 2026-12-17 关闭；IMP-01 已按 T016/T017 完成设计评审、实现与恢复演练测试（M1 范围）；TST-03 仅完成 Q-06 撤销依赖集成测试子项，连接池/并发/锁等待压测仍属 M5 未完成；其余 IMP（02～04，M4）、DEP（M5）、TST-01/02/04/05（M5）、PAR/KEY/GRP（M5）均未执行，继续标记未完成。不得以静态文档审查代替数据库实测、以接口设计完成代替模型能力实测、以架构方案完成代替部署验证、以理论分析代替性能测试；不得因 M0 DDL 工作或 Q-06 专项完成而误报后续数据库治理与部署验证完成。
+
+> **台账冲突登记（2026-12-18，待项目所有者处理；本轮未修改 `db-design.md`）**：① `db-design.md` 19.4 的 IMP-01 仍记「流程未定」，而 `tasks.md` T016/T017 记录恢复设计评审与 `OwnerRecoveryApiTest` 5/5 通过；Plan 7.6 按任务与真实证据记为 M1 已完成，建议所有者决定是否同步 DB Design 状态。② DB Design 19.4 TST-03 将 Q-06 撤销依赖集成测试与连接池/并发压测合并；Q-06 子项（T113）已完成，但连接池/并发/锁等待压测（T061）未开始，Plan 7.6 明确标注 TST-03 部分完成，不宣称整体通过。
 
 | 编号 | 事项 | 关闭阶段 | 当前状态 | 验证方式与证据要求 |
 |---|---|---|---|---|
-| DDL-01 | UUID v7 与 `BINARY(16)` 编解码 | DDL 前 | 未关闭（版本未固化，推荐 v7） | 编码规范 + round-trip 测试 + 示例数据 |
-| DDL-02 | 字段物理规范（长度/排序规则/索引顺序/迁移策略） | DDL 前 | 未关闭（21.4 词表已固化 M0 建表所需全部取值；来源核实两字段首批 DDL 先以无 CHECK 的 `VARCHAR(32)` 建列，留待 M4/`T121` 前确认；长度/排序/索引/迁移策略待在 M0 固化；**T012 前 T008 完成字段字典及 Q-06 例外外键设计定义；T012 后 T111 完成独立迁移及例外清单**） | 字段字典 + 建表脚本评审记录 + Q-06 设计定义评审记录 + 例外外键清单（T111 后置）+ 枚举取值确认依据 |
-| DDL-03 | MySQL 8.0.43 约束能力核验（CHECK、生成列、NULL UNIQUE、组合外键；**分阶段：T012 前 T009 通用能力；T012 后 T112 Q-06 `ON DELETE SET NULL` 专项实测**） | DDL 前 | T012 前通用能力：**未执行 / 待验证**；Q-06 专项：未开始（不属于 T012 启动前置） | T009 通用能力验证脚本 + 执行结果 + 差异说明（记录 MySQL 8.0.43 版本号，不得 H2 替代）；T112 Q-06 专项实测输出后置交付；不支持时按 15.5 降级并回写 |
-| DDL-04 | 六项 `metric_code` 与 Spec 2.4.1 映射 | DDL 前 | 未关闭（代码未固化） | 映射表 + 评审结论 + 报告样例 |
-| DDL-05 | 21.4 词表落列定义/CHECK | DDL 前 | 未关闭（21.4 M0 建表所需词表已全部固化；来源核实两字段首批 DDL 先以无 CHECK 的 `VARCHAR(32)` 建列，值域/聚合留待 M4/`T121` 前确认；尚待在 M0 落表） | 代码表 + 列定义 + 词表对齐记录 |
-| IMP-01 | TOTP 恢复机制与恢复码 | 功能实现前 | 未关闭 | 安全评审结论 + 恢复演练记录 |
-| IMP-02 | 审计保留与正文销毁字段级清单 | 功能实现前 | 未关闭 | 字段级清单 + 抽样核查记录 |
-| IMP-03 | 指标 2/3 抽样快照流程约束 | 功能实现前 | 未关闭 | 流程说明 + 报告样本（标注 JSON 无 FK 强制） |
-| IMP-04 | 归类来源历史数据处置 | 功能实现前 | 未关闭 | 处置脚本 + 统计口径说明（不得伪造来源） |
-| DEP-01 | KMS 四项能力核实 | 部署前 | **未执行 / 待验证** | 部署能力声明 + 逐项验证记录 |
-| DEP-02 | 销毁结果查询/审计核验能力 | 部署前 | **未确认 / 待验证** | 能力验证记录 + 缺口登记（无证据不得置 `destroyed`） |
-| DEP-03 | KMS/OS 密钥库统一适配 | 部署前 | 未实现 | 适配层测试报告 |
-| DEP-04 | 部署能力声明登记（8.10.10 七项） | 部署前 | **未登记 / 待完成** | 初始化报告（七项与实际实现一致） |
-| TST-01 | 索引长度与执行计划 | 实测/上线前 | **未执行 / 待验证** | 真实数据量 EXPLAIN 报告 |
-| TST-02 | **分区/归档策略** | 实测/上线前 | **未确定 / 待验证** | 方案与验证记录（归档不破坏追溯，快照不得成为正文副本） |
-| TST-03 | 连接池与并发能力；**含撤销依赖集成测试（Q-06 已裁决）** | 实测/上线前 | **未执行 / 待验证** | 压测报告（连接耗尽、锁等待放大、15.3 边界成立）+ 撤销依赖集成测试：删除当前行后 `dependency_id` 自动置空、`revoked` 历史字段完整、应用层无手动置空、中途失败整体回滚、删除后可按相同端点重建、其他外键仍 RESTRICT（**MySQL 8.0.43 实测**） |
-| TST-04 | 存储容量与软上限（5 万条目 / 5–10 万知识点 / 1,000 节点） | 实测/上线前 | **未执行 / 待验证** | 容量与性能报告（超限不删除、不静默截断） |
-| TST-05 | 不可恢复性验证方法 | 实测/上线前 | **未执行 / 待验证** | 验证方法与演练记录 |
-| PAR-01 | 可信度算法与最低阈值 | 业务验证阶段 | **未确定 / 待验证** | 实验报告 + 配置记录（不写 DDL 默认值） |
-| PAR-02 | 各证据类型有效期数值 | 业务验证阶段 | **未确定 / 待验证** | 策略配置 + 依据说明（未定保持 `undetermined`） |
-| PAR-03 | 多目标相关程度聚合公式 | 业务验证阶段 | **未确定 / 待验证** | 公式说明 + 复算样例 |
-| PAR-04 | 五类质量检测阈值 | 业务验证阶段 | **未确定 / 待验证** | 检测规则 + 验证记录 |
-| PAR-05 | 预计耗时模型与异常值阈值 | 业务验证阶段 | **未确定 / 待验证** | 校准报告 |
-| PAR-06 | **上传/并发/队列容量** | 业务验证阶段 | **未确定 / 待验证** | 部署环境实测记录 + 策略配置 |
-| PAR-07 | **模型性能基准与 SLA** | 业务验证阶段 | **未确定 / 待验证** | 基准记录（只记录实测，不对外承诺未验证指标） |
-| PAR-08 | 中文全文检索准确性 | 业务验证阶段 | **未执行 / 待验证** | 检索评测报告 |
-| KEY-01 | 操作系统安全存储兼容范围 | 部署/验收前 | **未执行 / 待验证** | 兼容性记录 |
-| KEY-02 | 本地加密密钥库实现与独立解锁 | 部署/验收前 | **未确定 / 待验证** | 实现说明 + 验证记录 |
-| KEY-03 | 口令派生与恢复密钥方案 | 部署/验收前 | **未确定 / 待验证** | 方案与演练记录 |
-| KEY-04 | 外部 KMS/HSM 适配接口 | 部署/验收前 | 未实现 | 适配测试记录 |
-| KEY-05 | KEK 轮换与历史解包演练（T1/T2） | 部署/验收前 | **未演练** | 演练报告 |
-| KEY-06 | 密钥丢失/损坏/灾难恢复演练 | 部署/验收前 | **未演练** | 演练记录 |
-| KEY-07 | 组级密钥迁移性能与最长执行时间 | 部署/验收前 | **未执行 / 待验证** | 性能实测报告（联动 30 天可达性） |
-| KEY-08 | 销毁后不可恢复性验证方法 | 部署/验收前 | **未执行 / 待验证** | 验证方法 + 演练记录 |
-| GRP-01 | 单组最大对象数量 | 部署/验收前 | **未执行 / 待验证** | 实测记录（不采用经验值） |
-| GRP-02 | 单组最大数据容量 | 部署/验收前 | **未执行 / 待验证** | 实测记录 |
-| GRP-03 | 单组最大备份容量 | 部署/验收前 | **未执行 / 待验证** | 实测记录 |
-| GRP-04 | 最大迁移耗时 | 部署/验收前 | **未执行 / 待验证** | 实测记录（关联 30 天承诺） |
-| GRP-05 | 并发迁移数量 | 部署/验收前 | **未执行 / 待验证** | 实测记录（无解密失败/数据不一致） |
-| GRP-06 | 迁移失败恢复策略 | 部署/验收前 | **未确定 / 待验证** | 策略说明 + 演练 |
+| DDL-01 | UUID v7 与 `BINARY(16)` 编解码 | DDL 前 | **已完成（2026-12-17 关闭）**：UUID v7 + 大端 `BINARY(16)` 编解码规范与往返测试通过（证据：`docs/uuid-binary16-convention.md`、`docs/evidence/m0/T007-uuid-codec.txt`；T007） | 编码规范 + round-trip 测试 + 示例数据 |
+| DDL-02 | 字段物理规范（长度/排序规则/索引顺序/迁移策略） | DDL 前 | **已完成（2026-12-17 关闭）**：字段物理字典、排序规则、索引顺序、迁移策略、Q-06 例外外键定义与清单已交付（证据：`docs/db-field-dictionary.md`、`docs/evidence/m0/T008-T012-schema-structure-summary.txt`、`docs/evidence/m0/T111-show-create-table.txt`；T008/T012/T111） | 字段字典 + 建表脚本评审记录 + Q-06 设计定义评审记录 + 例外外键清单（T111 后置）+ 枚举取值确认依据 |
+| DDL-03 | MySQL 8.0.43 约束能力核验（CHECK、生成列、NULL UNIQUE、组合外键；**分阶段：T012 前 T009 通用能力；T012 后 T112 Q-06 `ON DELETE SET NULL` 专项实测**） | DDL 前 | **已完成（2026-12-17 关闭）**：真实 MySQL 8.0.43 通用能力 15/15 通过（T009），Q-06 `ON DELETE SET NULL` 外键行为专项实测通过（T112）（证据：`docs/evidence/m0/T009-difference-notes.md`、`docs/evidence/m0/T112-mysql-fk-behavior.md`） | T009 通用能力验证脚本 + 执行结果 + 差异说明（记录 MySQL 8.0.43 版本号，不得 H2 替代）；T112 Q-06 专项实测输出后置交付；不支持时按 15.5 降级并回写 |
+| DDL-04 | 六项 `metric_code` 与 Spec 2.4.1 映射 | DDL 前 | **已完成（2026-12-17 关闭）**：六项 `metric_code` 1:1 固化并落 `LearningReportMetric.metric_code` CHECK（证据：`docs/metric-code-mapping.md`、`docs/evidence/m0/T010-metric-code-check.txt`；T010） | 映射表 + 评审结论 + 报告样例 |
+| DDL-05 | 21.4 词表落列定义/CHECK | DDL 前 | **已完成（2026-12-17 关闭）**：21.4 已确认词表落列定义与 CHECK，正反向验证通过；两项来源核实字段仅建无 CHECK 的 `VARCHAR(32)`（证据：`docs/controlled-vocabulary-alignment.md`、`docs/evidence/m0/T011-vocabulary-validation.txt`；T011） | 代码表 + 列定义 + 词表对齐记录 |
+| IMP-01 | TOTP 恢复机制与恢复码 | 功能实现前 | **已完成（M1，2026-12-18）**：恢复码方案与安全评审完成（T016，`docs/auth-recovery-design.md`），一次性/强哈希/旧会话与旧凭据失效/限速/审计实现并通过 `OwnerRecoveryApiTest` 5/5（T017；`M1-final-backend-tests.log` 139/139）；**台账冲突登记：DB Design 19.4 原文仍记「流程未定」，本轮未修改 DB Design，待项目所有者处理状态同步** | 安全评审结论 + 恢复演练记录 |
+| IMP-02 | 审计保留与正文销毁字段级清单 | 功能实现前 | **未完成**（M4：T050 未开始） | 字段级清单 + 抽样核查记录 |
+| IMP-03 | 指标 2/3 抽样快照流程约束 | 功能实现前 | **未完成**（M4：T051 未开始） | 流程说明 + 报告样本（标注 JSON 无 FK 强制） |
+| IMP-04 | 归类来源历史数据处置 | 功能实现前 | **未完成**（M4：T052 未开始） | 处置脚本 + 统计口径说明（不得伪造来源） |
+| DEP-01 | KMS 四项能力核实 | 部署前 | **未完成**（M5：T055 未开始；部署环境 KMS 能力未核实） | 部署能力声明 + 逐项验证记录 |
+| DEP-02 | 销毁结果查询/审计核验能力 | 部署前 | **未完成**（M5：T056 未开始；销毁证据能力未确认） | 能力验证记录 + 缺口登记（无证据不得置 `destroyed`） |
+| DEP-03 | KMS/OS 密钥库统一适配 | 部署前 | **未完成**（M5：T057 未开始；KMS/OS 密钥库统一适配未实现） | 适配层测试报告 |
+| DEP-04 | 部署能力声明登记（8.10.10 七项） | 部署前 | **未完成**（M5：T058 未开始；部署能力声明未登记） | 初始化报告（七项与实际实现一致） |
+| TST-01 | 索引长度与执行计划 | 实测/上线前 | **未完成**（M5：T059 未开始；真实数据量 EXPLAIN 未执行） | 真实数据量 EXPLAIN 报告 |
+| TST-02 | **分区/归档策略** | 实测/上线前 | **未完成**（M5：T060 未开始；分区/归档策略未确定） | 方案与验证记录（归档不破坏追溯，快照不得成为正文副本） |
+| TST-03 | 连接池与并发能力；**含撤销依赖集成测试（Q-06 已裁决）** | 实测/上线前 | **部分完成**：Q-06 撤销依赖集成测试 6 项断言已通过（T113，真实 MySQL 8.0.43；证据 `docs/evidence/m1/com.trellislearn.persistence.DependencyRevocationIntegrationTest.txt`、`M1-final-backend-tests.log` 139/139）；**剩余**：连接池/并发写入/长事务/锁等待压测（T061，M5）未开始。不得据此标记 TST-03 整体通过 | 压测报告（连接耗尽、锁等待放大、15.3 边界成立）+ 撤销依赖集成测试：删除当前行后 `dependency_id` 自动置空、`revoked` 历史字段完整、应用层无手动置空、中途失败整体回滚、删除后可按相同端点重建、其他外键仍 RESTRICT（**MySQL 8.0.43 实测**） |
+| TST-04 | 存储容量与软上限（5 万条目 / 5–10 万知识点 / 1,000 节点） | 实测/上线前 | **未完成**（M5：T062 未开始；容量/性能未测） | 容量与性能报告（超限不删除、不静默截断） |
+| TST-05 | 不可恢复性验证方法 | 实测/上线前 | **未完成**（M5：T063 未开始；不可恢复性演练未执行） | 验证方法与演练记录 |
+| PAR-01 | 可信度算法与最低阈值 | 业务验证阶段 | **未完成**（M5：T064 未开始；可信度算法与阈值未确定） | 实验报告 + 配置记录（不写 DDL 默认值） |
+| PAR-02 | 各证据类型有效期数值 | 业务验证阶段 | **未完成**（M5：T065 未开始；证据有效期未确定） | 策略配置 + 依据说明（未定保持 `undetermined`） |
+| PAR-03 | 多目标相关程度聚合公式 | 业务验证阶段 | **未完成**（M5：T066 未开始；多目标聚合公式未确定） | 公式说明 + 复算样例 |
+| PAR-04 | 五类质量检测阈值 | 业务验证阶段 | **未完成**（M5：T067 未开始；质量检测阈值未确定） | 检测规则 + 验证记录 |
+| PAR-05 | 预计耗时模型与异常值阈值 | 业务验证阶段 | **未完成**（M5：T068 未开始；预计耗时模型未校准） | 校准报告 |
+| PAR-06 | **上传/并发/队列容量** | 业务验证阶段 | **未完成**（M5：T069 未开始；部署环境上传/并发队列容量未实测） | 部署环境实测记录 + 策略配置 |
+| PAR-07 | **模型性能基准与 SLA** | 业务验证阶段 | **未完成**（M5：T070/T090 未开始；真实模型性能基准与 SLA 未测） | 基准记录（只记录实测，不对外承诺未验证指标） |
+| PAR-08 | 中文全文检索准确性 | 业务验证阶段 | **未完成**（M5：T071 未开始；中文检索评测未执行） | 检索评测报告 |
+| KEY-01 | 操作系统安全存储兼容范围 | 部署/验收前 | **未完成**（M5：T072 未开始） | 兼容性记录 |
+| KEY-02 | 本地加密密钥库实现与独立解锁 | 部署/验收前 | **未完成**（M5：T073 未开始） | 实现说明 + 验证记录 |
+| KEY-03 | 口令派生与恢复密钥方案 | 部署/验收前 | **未完成**（M5：T074 未开始） | 方案与演练记录 |
+| KEY-04 | 外部 KMS/HSM 适配接口 | 部署/验收前 | **未完成**（M5：T075 未开始） | 适配测试记录 |
+| KEY-05 | KEK 轮换与历史解包演练（T1/T2） | 部署/验收前 | **未完成**（M5：T076 未开始；轮换演练未执行） | 演练报告 |
+| KEY-06 | 密钥丢失/损坏/灾难恢复演练 | 部署/验收前 | **未完成**（M5：T077 未开始；灾难恢复演练未执行） | 演练记录 |
+| KEY-07 | 组级密钥迁移性能与最长执行时间 | 部署/验收前 | **未完成**（M5：T078 未开始） | 性能实测报告（联动 30 天可达性） |
+| KEY-08 | 销毁后不可恢复性验证方法 | 部署/验收前 | **未完成**（M5：T079 未开始） | 验证方法 + 演练记录 |
+| GRP-01 | 单组最大对象数量 | 部署/验收前 | **未完成**（M5：T080 未开始） | 实测记录（不采用经验值） |
+| GRP-02 | 单组最大数据容量 | 部署/验收前 | **未完成**（M5：T081 未开始） | 实测记录 |
+| GRP-03 | 单组最大备份容量 | 部署/验收前 | **未完成**（M5：T082 未开始） | 实测记录 |
+| GRP-04 | 最大迁移耗时 | 部署/验收前 | **未完成**（M5：T083 未开始） | 实测记录（关联 30 天承诺） |
+| GRP-05 | 并发迁移数量 | 部署/验收前 | **未完成**（M5：T084 未开始） | 实测记录（无解密失败/数据不一致） |
+| GRP-06 | 迁移失败恢复策略 | 部署/验收前 | **未完成**（M5：T085 未开始） | 策略说明 + 演练 |
 
 **模型能力与配额相关验证（不属于 19.4 编号，按 Spec 独立追溯）**
 
@@ -1358,7 +1380,7 @@ frontend/src/
 | 模型性能基准（延迟分项、成功率） | NFR-20～NFR-23、PAR-07 | 基准记录（固定环境/模型版本/提示模板） | 业务验证阶段 |
 
 - 上述事项在 `tasks.md` 中必须保留独立任务、编号与验收证据；未取得证据前，相关里程碑不得标记完成。
-- 本 Plan 不声称 Spec 13.3 / 15.4 的实测门槛、DB Design 19.4 的 40 项事项已关闭，也不声称模型能力与配额已实测。
+- 本 Plan 不声称 Spec 13.3 / 15.4 的实测门槛、DB Design 19.4 未完成项已关闭，也不声称生产环境/真实服务商模型能力已实测通过；M1 已通过本机回环 Fake 覆盖基础调用、配额边界与 C-2/并发核查（见 `tasks.md` 与证据），真实服务商沙箱验证、M4/M5 压测与部署恢复演练仍待后续阶段。
 
 ---
 
@@ -1393,6 +1415,9 @@ frontend/src/
 | 0.12 | 2026-12-14 | 三项所有者裁决落文（受控修订，与 `spec.md` v0.9.8、`db-design.md` 第十轮同步）：① **Q-01 已裁决（候选 A）**——2.3.2 场景 C 改为正式规则（同端点对 + 方向一致 → 必须 pending；反向端点不命中）、状态图恢复两条 `[*] --> Pending` 入口并改写图注、「L3 创建即裁决」补回例外；4.2 创建接口返回 `pendingReason`/`matchedRevokedHistoryRef`、decision 覆盖三类对象；2.4 不变量表、5.5 第 2 条同步；6.1/6.2 纳入正式基线（含中间事件、反向端点、无历史、确认/拒绝、并发 6 组用例）。② **Q-04 已裁决并落文**——4.2 新增待核查列表与核查接口（仅 Owner、结论 A/B/C/D、幂等重放）、4.3 新增 3 个 DTO、4.4 契约校验、4.5 错误码（403/404/409/422）、5.5.1 替换为「人工核查事务边界」五步、6.2 新增 13 条核查用例。③ **Q-06 已裁决（`ON DELETE SET NULL`）**——2.3.2 撤销事务改为唯一五步路径并删除候选 A/B 分叉、4.2 DELETE 接口语义、5.5 第 2 条、6.1/6.2 单一 A 路径用例、7.6 的 DDL-02/DDL-03/TST-03 证据要求。④ 7.3 风险行由「未决风险」改为「已裁决后的实施风险」；7.5 台账 Q-01/Q-04/Q-06 改为「已裁决且已落文，未实现/未验证」，新增状态口径「已裁决 ≠ 已实现 ≠ 已验证」。⑤ 删除全部「候选 A/B 未选定」「待 Q-01 裁决」「场景 C 不属验收基线」等过期表述 | 页首、2.3.2、2.4、4.2、4.3、4.4、4.5、5.5、5.5.1、6.1、6.2、7.3、7.5、7.6 | 未新增实体、字段、索引、约束或业务状态；三项裁决均为所有者已定事项，本版仅落文与细化；Q-02/Q-03/Q-07 能力缺口保留；19.4 的 40 项验证未执行、未标记通过；未宣布 `spec.md` / `db-design.md` / `tasks.md` 冻结 |
 | 0.12.1 | 2026-12-15 | 定点一致性修订（不改裁决、不改任务清单）：① 7.5「未决事项与风险跟踪」Q-04 行删除过时表述「不设计流程、不新增 API/字段/状态/审计事件」，改为与已落文设计一致的状态（流程/接口/DTO/事务/审计已定义，待实现与验证；复用既有实体/字段/账本/`AuditEvent`，不新增核查专用实体、字段或业务状态）；② 同步 Q-09 与 5.5.1 的 `AIInvocation.status` 说明：DB Design 21.4 已登记为待确认项，具体取值未确认前不得写入 DDL、Plan 与实施 Agent 均不得自造；③ 7.6 台账 DDL-02/DDL-05 补充枚举字段取值须有确认依据、21.4 待确认项不得进入 DDL（含 `AuditEvent.action_type` 核查动作值） | 页首、5.5.1、7.5、7.6 | 本行为 plan.md 的定点一致性修订；未新增实体、字段、索引、约束、API 或业务状态；未改变 Q-01/Q-04/Q-06 裁决；未新增/删除任务；19.4 的 40 项仍全部未关闭 |
 | 0.13 | 2026-12-15 | 按 D-02～D-14 批准执行第二阶段统一修订：① 4.2 新增 AC-25 重新上传/目标选择、AC-200 来源查询/手动标记/复核、AC-49 任务模式说明 API；② 4.3 补对应 DTO（重上传匹配/目标/结果、来源链接/复核、模式解释）并保持不默认新增 DB 字段；③ 新增 4.6 节明确 AC-24/25/49/200 补充设计及 D-02～D-07 字段状态边界；④ 5.5.1/7.5 Q-09 更新 `AIInvocation.status` 四态及 AITask/API 边界；⑤ 7.6 同步 DDL-02/03 分阶段口径（T111/T112 后置非 T012 前置）及 DDL-05 已确认/待补证项；⑥ **2026-12-16 校准与签核**：同步 1.1 基线表、`4.6.4/4.6.5` 词表与 `6.2` 英文状态码 `succeeded`/`failed`，完成 v0.13 修订后架构复核与冻结签核（仅授权启动 M0 阶段） | 页首、1.1、4.2、4.3、4.6、5.5.1、6.2、7.5、7.6、修订记录 | 未改 Spec 业务规则；未新增实体/数据库字段；DDL-01～05 仍待在 M0 关闭；测试未执行；仅授权启动 M0 阶段，不构成 M1+ 或部署/上线授权 |
+| 0.14 | 2026-12-18 | **批次一阶段范围受控修订（待项目所有者审阅/重新签核）**：按已批准 D-M1-03 方案 1、D-M1-04 B 类方案 B1、ISS-07 方案 O-3：① 2.3.1 明确 M1 对 AC-172～177 基础生命周期治理的主要责任、当前实现缺口与 AC-173 替代关系边界；② 2.3.2 明确依赖变化→计划调整提议为 M1 遗留未完成事项（A 类），今日学习记录自动触发归 M3；③ 4.2/4.3/4.4/4.5/5.1/5.5.1/7.5 明确 Q-04 Owner 身份基于已认证会话与唯一 Owner 账户身份判定（不依赖固定用户名），审计 actor 记录实际会话主体；④ 6.3、7.1 同步 M1/M3/M4 范围：AC-172～177 归 M1 基础生命周期、M4 聚焦 AC-158～164/AC-211～214 并复用回归；AC-21 基础/显式提议在 M1、自动触发在 M3；⑤ 7.5 更新 Q-04 当前部分实现状态 | 页首、2.3.1、2.3.2、4.2、4.3、4.4、4.5、5.1、5.5.1、6.3、7.1、7.5、修订记录 | 未修改 `spec.md`/`db-design.md`；未新增字段、表、受控词表或 DDL；未修改源码/测试/配置/数据库；未将未实施工作标记完成；未改变 D-01～D-14 已批准决策；不构成 M1+ 或部署/上线授权；**M1 正式验收仍不通过、M1→M2 门禁仍未通过** |
+| 0.15 | 2026-12-18 | **M1 收尾设计与实施校准**：按已批准决策落实 D-M1-01（AC-25 重上传匹配/目标选择/版本追加/旧评估保留/计划提议）、D-M1-02（AC-04 重复检测与三选项裁决，选择前零知识变更）、D-M1-04 A 类（依赖变化→pending `AdaptationProposal`）、D-M1-05（Q-04 C-2 受控执行结果证据）、D-M1-06（T109 真实 MySQL 并发核查，含并发审计锁定读修复）与 ISS-07 O-3（Owner 身份/审计主体）；更新页首授权状态（M0 完成、M1 完成并通过正式验收、M2～M5 未启动、M1 通过不自动授予 M2 授权）、4.5 Q-04 状态码、4.6.2/4.6.6 设计细节；同步 AC-172～177 生命周期实现口径（新增 confirm 确认生效过渡、废弃/复核语义与依赖待复核计划过滤） | 页首、4.5、4.6.2、4.6.6、修订记录 | 未修改 spec.md/db-design.md；未新增字段、表、受控词表或 DDL；未改变 D-01～D-14 已批准决策；M1 正式验收通过（后端 139/139、前端 23/23、E2E 1/1），M2 启动仍须项目所有者另行授权 |
+| 0.16 | 2026-12-18 | **M1 正式验收后文档一致性收尾（待项目所有者复核签核）**：① 2.3.1 更新 AC-172～177 为 M1 已实现并验收（T122/T123），保留 AC-173 不虚构替代/不静默转移边界；② 2.3.2 更新 D-M1-04 A 类为已完成（同事务 pending `AdaptationProposal`、真实 `affectedPlanVersionRefs`/`planProposalRef`、不改 active 计划/TodoList、复用既有结构），保留 B 类自动触发归 M3 T040/T041；③ 7.5 全面更新 Q-01/Q-04/Q-06 为 M1 已实现并验证（Q-04 含 C-2/T109/O-3），保留 Q-02/Q-03/Q-07 能力缺口，消除“未决/未验证”矛盾；④ 7.6 按 DB Design 19.4 逐项对照 Tasks 与真实证据：DDL-01～05 已完成关闭、IMP-01 按 T016/T017 记 M1 已完成并登记 DB Design 状态冲突、TST-03 标注部分完成（Q-06 子项通过、T061 压测未开始），其余 M4/M5 未完成项保留；同步 2.3.2/7.3/4.3 相关旧口径 | 页首、2.3.1、2.3.2、4.3、6.2、7.3、7.5、7.6、修订记录 | 仅修改 plan.md 与 tasks.md；未修改 spec.md、db-design.md、源码/测试/配置/数据库；未新增字段/表/受控词表/DDL；M1 正式验收通过结论不变；M2/M3/M4/M5 未启动，M1 通过不自动授予 M2 启动授权 |
 
 ---
 

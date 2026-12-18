@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.trellislearn.planning.PlanningApiTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.378 s -- in com.trellislearn.planning.PlanningApiTest

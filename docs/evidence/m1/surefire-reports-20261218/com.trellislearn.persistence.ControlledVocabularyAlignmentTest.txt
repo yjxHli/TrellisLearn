@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.trellislearn.persistence.ControlledVocabularyAlignmentTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 53.33 s -- in com.trellislearn.persistence.ControlledVocabularyAlignmentTest

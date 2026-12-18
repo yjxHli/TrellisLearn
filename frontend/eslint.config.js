@@ -27,7 +27,11 @@ export default tseslint.config(
         console: 'readonly',
         Response: 'readonly',
         Headers: 'readonly',
-        RequestInit: 'readonly'
+        RequestInit: 'readonly',
+        File: 'readonly',
+        Event: 'readonly',
+        HTMLInputElement: 'readonly',
+        FormData: 'readonly'
       }
     },
     rules: {

@@ -31,8 +31,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiErrorResponse> handleApiException(ApiException ex) {
         ErrorCode errorCode = ex.errorCode();
-        return ResponseEntity.status(errorCode.status())
-                .body(ApiErrorResponse.of(errorCode.name(), ex.getMessage(), currentTraceId()));
+        ResponseEntity.BodyBuilder builder = ResponseEntity.status(errorCode.status());
+        if (ex instanceof RateLimitException rateLimit) {
+            builder.header("Retry-After", String.valueOf(rateLimit.retryAfterSeconds()));
+        }
+        return builder.body(ApiErrorResponse.of(errorCode.name(), ex.getMessage(), currentTraceId()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

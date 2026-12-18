@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="23" failures="0" errors="0" time="1.2129217">
+    <testsuite name="src/api/client.spec.ts" timestamp="2026-12-18T09:07:49.512Z" hostname="LAPTOP-B13O5OR9" tests="4" failures="0" errors="0" skipped="0" time="0.0337714">
+        <testcase classname="src/api/client.spec.ts" name="统一 API Client（T006） &gt; 成功响应返回解析后的响应体" time="0.0219312">
+        </testcase>
+        <testcase classname="src/api/client.spec.ts" name="统一 API Client（T006） &gt; HTTP 错误归一化为统一 ApiError 结构" time="0.0041856">
+        </testcase>
+        <testcase classname="src/api/client.spec.ts" name="统一 API Client（T006） &gt; 非统一错误响应降级为 HTTP_ERROR 并保留状态码" time="0.0021804">
+        </testcase>
+        <testcase classname="src/api/client.spec.ts" name="统一 API Client（T006） &gt; 网络失败归一化为 NetworkError" time="0.0016234">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/app-shell.spec.ts" timestamp="2026-12-18T09:07:49.518Z" hostname="LAPTOP-B13O5OR9" tests="1" failures="0" errors="0" skipped="0" time="0.0811237">
+        <testcase classname="src/app/app-shell.spec.ts" name="前端应用骨架（T003/T029） &gt; 挂载根组件并渲染路由首页" time="0.0784582">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/stores/auth.spec.ts" timestamp="2026-12-18T09:07:49.520Z" hostname="LAPTOP-B13O5OR9" tests="1" failures="0" errors="0" skipped="0" time="0.0156698">
+        <testcase classname="src/stores/auth.spec.ts" name="ISS-07 O-3 前端 Owner 判定 &gt; 任一已认证的唯一 Owner 用户名（含自定义用户名）均视为 Owner，不依赖固定 owner" time="0.0119046">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/knowledge/dependency-display.spec.ts" timestamp="2026-12-18T09:07:49.521Z" hostname="LAPTOP-B13O5OR9" tests="3" failures="0" errors="0" skipped="0" time="0.1290779">
+        <testcase classname="src/modules/knowledge/dependency-display.spec.ts" name="T114/T115 AC-24 依赖边置信度与依据展示 &gt; 依赖列表展示 confidence/rationale/evidence/sourceLayer/status，且不伪造 0 或暗示已确认" time="0.066939">
+        </testcase>
+        <testcase classname="src/modules/knowledge/dependency-display.spec.ts" name="T114/T115 AC-24 依赖边置信度与依据展示 &gt; 依赖图谱展示边的置信度、依据、证据、来源层级与状态" time="0.0197726">
+        </testcase>
+        <testcase classname="src/modules/knowledge/dependency-display.spec.ts" name="T114/T115 AC-24 依赖边置信度与依据展示 &gt; 候选确认界面展示置信度与依据，高置信度不自动确认，裁决需用户操作并携带原因" time="0.0373885">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/knowledge/lifecycle.spec.ts" timestamp="2026-12-18T09:07:49.523Z" hostname="LAPTOP-B13O5OR9" tests="2" failures="0" errors="0" skipped="0" time="0.2148829">
+        <testcase classname="src/modules/knowledge/lifecycle.spec.ts" name="知识库生命周期操作与依赖待复核展示（AC-172～177） &gt; 提供归档/废弃/审核恢复操作，恢复必须填写审核说明" time="0.1737148">
+        </testcase>
+        <testcase classname="src/modules/knowledge/lifecycle.spec.ts" name="知识库生命周期操作与依赖待复核展示（AC-172～177） &gt; 展示依赖待复核事项并允许处理" time="0.0371091">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/material/material-views.spec.ts" timestamp="2026-12-18T09:07:49.525Z" hostname="LAPTOP-B13O5OR9" tests="2" failures="0" errors="0" skipped="0" time="0.1735513">
+        <testcase classname="src/modules/material/material-views.spec.ts" name="资料中心 AC-04 三选项裁决与 AC-25 重新上传交互 &gt; 重复内容必须三选项裁决，选择前不产生变更；合并提交目标条目并展示结果" time="0.1354287">
+        </testcase>
+        <testcase classname="src/modules/material/material-views.spec.ts" name="资料中心 AC-04 三选项裁决与 AC-25 重新上传交互 &gt; 重新上传匹配不确定时必须先选择目标条目，提交后进入分析队列" time="0.0338408">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/settings/verification.spec.ts" timestamp="2026-12-18T09:07:49.526Z" hostname="LAPTOP-B13O5OR9" tests="6" failures="0" errors="0" skipped="0" time="0.2765187">
+        <testcase classname="src/modules/settings/verification.spec.ts" name="T106/T108 Q-04 待核查列表与人工核查表单 &gt; 无权限时不显示入口且不泄露调用详情" time="0.03205">
+        </testcase>
+        <testcase classname="src/modules/settings/verification.spec.ts" name="T106/T108 Q-04 待核查列表与人工核查表单 &gt; Owner 可见待核查列表字段与账本摘要，且不提供跳过核查或直接置成功入口" time="0.0201029">
+        </testcase>
+        <testcase classname="src/modules/settings/verification.spec.ts" name="T106/T108 Q-04 待核查列表与人工核查表单 &gt; 四结论表单校验：A 缺 actualTokens 报错；非 A 携带 actualTokens 报错；缺证据或原因报错" time="0.0892283">
+        </testcase>
+        <testcase classname="src/modules/settings/verification.spec.ts" name="T106/T108 Q-04 待核查列表与人工核查表单 &gt; 四结论分支均可提交并展示结果与账本反馈，冲突时展示 409 原因" time="0.0851265">
+        </testcase>
+        <testcase classname="src/modules/settings/verification.spec.ts" name="T106/T108 Q-04 待核查列表与人工核查表单 &gt; C 结论支持可选执行结果证据（succeeded/failed），非 C 不可选择且不提供跳过或直接置成功" time="0.0416909">
+        </testcase>
+        <testcase classname="src/modules/settings/verification.spec.ts" name="T106/T108 Q-04 待核查列表与人工核查表单 &gt; 非 Owner 不请求待核查列表且隐藏核查表单" time="0.0041313">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/workspace/workspace-summary.spec.ts" timestamp="2026-12-18T09:07:49.530Z" hostname="LAPTOP-B13O5OR9" tests="4" failures="0" errors="0" skipped="0" time="0.288326">
+        <testcase classname="src/modules/workspace/workspace-summary.spec.ts" name="T028/T029 工作台聚合与七个独立导航入口（AC-193～AC-199、AC-201） &gt; 主导航渲染六个一级业务入口与独立系统配置入口，TodoList 不单独成入口" time="0.123961">
+        </testcase>
+        <testcase classname="src/modules/workspace/workspace-summary.spec.ts" name="T028/T029 工作台聚合与七个独立导航入口（AC-193～AC-199、AC-201） &gt; 工作台展示今日任务、待复习、待处理事项、学习进度、最近学习记录与快捷入口" time="0.0573202">
+        </testcase>
+        <testcase classname="src/modules/workspace/workspace-summary.spec.ts" name="T028/T029 工作台聚合与七个独立导航入口（AC-193～AC-199、AC-201） &gt; 空数据时展示初始化引导，有效任务为 0 时显示「暂无有效任务」而非 100%" time="0.0448925">
+        </testcase>
+        <testcase classname="src/modules/workspace/workspace-summary.spec.ts" name="T028/T029 工作台聚合与七个独立导航入口（AC-193～AC-199、AC-201） &gt; 模块顺序与显示可调整并提交保存" time="0.0577501">
+        </testcase>
+    </testsuite>
+</testsuites>

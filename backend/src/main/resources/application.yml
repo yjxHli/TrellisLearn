@@ -12,3 +12,36 @@ spring:
 
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+trellis:
+  auth:
+    session:
+      absolute-timeout: PT8H
+      idle-timeout: PT30M
+    login-rate-limit:
+      max-failures: 5
+      window: PT15M
+    cookie:
+      secure: false
+    access-boundary: local
+  security:
+    credential-key-base64: ${TRELLIS_CREDENTIAL_KEY:}
+  storage:
+    root: ./data/storage
+  upload:
+    max-png-bytes: 10485760
+    max-md-bytes: 2097152
+    max-files-per-request: 5
+    max-png-pixels: 20000000
+    default-instruction: 请从上传内容中提取知识点并组成条目
+  analysis:
+    worker-enabled: true
+    worker-interval-ms: 500
+  ai:
+    allow-insecure-local: false
+    connect-timeout: PT5S
+    request-timeout: PT30S
+    default-max-output-tokens: 1024
+    credential-key-reference: config:trellis.security.credential-key-base64
